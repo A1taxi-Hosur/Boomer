@@ -13,7 +13,7 @@ import Inventory from "@/pages/inventory";
 import Reports from "@/pages/reports";
 import Promotions from "@/pages/promotions";
 import Settings from "@/pages/settings";
-import BarManagement from "@/pages/bar-complete";
+import BarManagement from "@/pages/bar-enhanced-cocktails";
 import StaffManagement from "@/pages/staff";
 import Reservations from "@/pages/reservations";
 import Suppliers from "@/pages/suppliers";

@@ -43,7 +43,7 @@ This is a comprehensive full-stack restaurant and bar management system built wi
 - **Menu**: Menu item and category management
 - **Tables**: Table status and capacity management
 - **Reservations**: Guest booking and table reservation system
-- **Bar Management**: Bar inventory, drinks, and stock level management
+- **Bar Management**: Enhanced cocktail inventory with automatic alcohol variety deduction
 - **Delivery Integration**: Online delivery platform management (Zomato, Swiggy)
 - **Inventory**: General stock tracking and low-stock alerts
 - **Staff Management**: Employee management, roles, schedules, and permissions
@@ -133,6 +133,13 @@ Changelog:
   * API integration settings for automated order sync
   * Notifications Management: Real-time alerts and system notifications
   * Fixed order creation functionality - confirmed working with test orders
+- June 18, 2025. Enhanced bar management with automatic cocktail inventory:
+  * Comprehensive cocktail recipe management with ingredient mapping
+  * Automatic alcohol variety deduction when cocktails are served
+  * Real-time inventory availability checking for cocktail preparation
+  * Ingredient-based stock tracking with detailed consumption analytics
+  * Smart cocktail availability calculation based on current inventory levels
+  * Customer billing tab for tables with comprehensive payment processing
 ```
 
 ## User Preferences
