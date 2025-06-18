@@ -200,7 +200,8 @@ export default function KitchenPerformance() {
     .filter(o => (o.actualTime || 0) <= o.estimatedTime).length / completedOrders * 100 || 0;
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className="flex-1 overflow-y-auto">
+      <div className="p-6 max-w-7xl mx-auto space-y-6">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold">Kitchen Performance Dashboard</h1>
@@ -640,6 +641,7 @@ export default function KitchenPerformance() {
           </Card>
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }
