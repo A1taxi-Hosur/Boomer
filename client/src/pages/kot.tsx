@@ -40,10 +40,11 @@ export default function KOT() {
     return () => clearInterval(timer);
   }, []);
 
-  // Auto-refresh orders every 10 seconds
+  // Auto-refresh orders every 30 seconds to reduce load
   const { data: orders = [], refetch } = useQuery<Order[]>({
     queryKey: ["/api/orders"],
-    refetchInterval: 10000, // Refresh every 10 seconds
+    refetchInterval: 30000, // Refresh every 30 seconds
+    staleTime: 15000, // Consider data fresh for 15 seconds
   });
 
   const updateOrderStatusMutation = useMutation({
@@ -127,18 +128,14 @@ export default function KOT() {
   };
 
   const OrderCard = ({ order }: { order: Order }) => {
-    const [orderDetails, setOrderDetails] = useState<OrderWithItems | null>(null);
-    const [isLoading, setIsLoading] = useState(false);
-
-    useEffect(() => {
-      const loadOrderDetails = async () => {
-        setIsLoading(true);
-        const details = await getOrderWithItems(order.id);
-        setOrderDetails(details);
-        setIsLoading(false);
-      };
-      loadOrderDetails();
-    }, [order.id]);
+    const { data: orderDetails, isLoading } = useQuery<OrderWithItems>({
+      queryKey: ["/api/orders", order.id],
+      queryFn: async () => {
+        const response = await apiRequest("GET", `/api/orders/${order.id}`);
+        return response.json();
+      },
+      staleTime: 30000, // Consider data fresh for 30 seconds
+    });
 
     const elapsedTime = getElapsedTime(order.createdAt);
     const isUrgent = order.createdAt && 

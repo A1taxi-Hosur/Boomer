@@ -16,7 +16,10 @@ import { cn } from "@/lib/utils";
 
 export default function Orders() {
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+  const [isKOTPrintOpen, setIsKOTPrintOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState("all");
+  const [selectedOrderForKOT, setSelectedOrderForKOT] = useState<Order | null>(null);
+  const [kotData, setKotData] = useState<KOTData | null>(null);
   const { toast } = useToast();
 
   const { data: orders = [] } = useQuery<Order[]>({
@@ -64,6 +67,31 @@ export default function Orders() {
 
   const handleStatusUpdate = (orderId: number, status: string) => {
     updateOrderStatusMutation.mutate({ orderId, status });
+  };
+
+  const handlePrintKOT = async (order: Order) => {
+    try {
+      const response = await apiRequest("GET", `/api/orders/${order.id}`);
+      const orderWithItems = await response.json();
+      
+      const kotData: KOTData = {
+        orderNumber: order.orderNumber,
+        tableNumber: order.tableId ? `${order.tableId}` : undefined,
+        items: orderWithItems.items.map((item: any) => ({
+          name: item.menuItem?.name || "Unknown Item",
+          quantity: item.quantity,
+          notes: item.notes || undefined,
+        })),
+        timestamp: new Date(order.createdAt || Date.now()),
+        waiter: "Staff Member",
+      };
+      
+      setKotData(kotData);
+      setSelectedOrderForKOT(order);
+      setIsKOTPrintOpen(true);
+    } catch (error) {
+      toast({ title: "Failed to load order details", variant: "destructive" });
+    }
   };
 
   const formatTime = (date: Date | null) => {
@@ -143,7 +171,11 @@ export default function Orders() {
                                 <Button variant="outline" size="sm">
                                   <Eye className="h-4 w-4" />
                                 </Button>
-                                <Button variant="outline" size="sm">
+                                <Button 
+                                  variant="outline" 
+                                  size="sm"
+                                  onClick={() => handlePrintKOT(order)}
+                                >
                                   <Printer className="h-4 w-4" />
                                 </Button>
                                 
@@ -201,6 +233,16 @@ export default function Orders() {
         <OrderModal
           isOpen={isOrderModalOpen}
           onClose={() => setIsOrderModalOpen(false)}
+        />
+
+        <KOTPrintModal
+          isOpen={isKOTPrintOpen}
+          onClose={() => {
+            setIsKOTPrintOpen(false);
+            setKotData(null);
+            setSelectedOrderForKOT(null);
+          }}
+          kotData={kotData}
         />
       </main>
     </>
