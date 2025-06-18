@@ -17,26 +17,32 @@ import { Separator } from "@/components/ui/separator";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { Inventory, InsertInventory } from "shared/schema";
 
-interface CocktailRecipe {
+interface DrinkSale {
   id: number;
-  name: string;
-  description: string;
+  drinkName: string;
   category: string;
-  difficulty: 'easy' | 'medium' | 'hard';
-  preparationTime: number;
-  servingGlass: string;
-  garnish: string;
-  instructions: string[];
-  ingredients: {
-    name: string;
-    amount: number;
-    unit: string;
-    type: 'spirit' | 'mixer' | 'garnish' | 'ice';
-  }[];
-  isPopular: boolean;
-  alcoholContent: number;
-  price: number;
-  tags: string[];
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
+  customerName?: string;
+  tableNumber?: number;
+  servedBy: string;
+  timestamp: string;
+  paymentMethod: 'cash' | 'card' | 'upi';
+  notes?: string;
+}
+
+interface StockMovement {
+  id: number;
+  itemId: number;
+  itemName: string;
+  movementType: 'sale' | 'waste' | 'restock' | 'adjustment';
+  quantity: number;
+  previousStock: number;
+  newStock: number;
+  reason: string;
+  timestamp: string;
+  performedBy: string;
 }
 
 interface BarOrder {
@@ -57,98 +63,108 @@ interface BarOrder {
 }
 
 export default function BarManagement() {
-  const [selectedTab, setSelectedTab] = useState("inventory");
+  const [selectedTab, setSelectedTab] = useState("serving");
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [serveForm, setServeForm] = useState({
+    drinkId: "",
+    quantity: "",
+    customerName: "",
+    tableNumber: "",
+    paymentMethod: "cash" as 'cash' | 'card' | 'upi',
+    notes: ""
+  });
 
-  // Mock cocktail recipes data
-  const cocktailRecipes: CocktailRecipe[] = [
+  // Current day's drink sales data
+  const drinkSales: DrinkSale[] = [
     {
       id: 1,
-      name: "Classic Martini",
-      description: "A timeless classic gin cocktail with dry vermouth",
-      category: "classic",
-      difficulty: "medium",
-      preparationTime: 3,
-      servingGlass: "Martini Glass",
-      garnish: "Olive or lemon twist",
-      instructions: [
-        "Chill martini glass with ice",
-        "Add gin and vermouth to mixing glass with ice",
-        "Stir for 30 seconds",
-        "Strain into chilled glass",
-        "Garnish with olive or lemon twist"
-      ],
-      ingredients: [
-        { name: "Gin", amount: 60, unit: "ml", type: "spirit" },
-        { name: "Dry Vermouth", amount: 10, unit: "ml", type: "spirit" },
-        { name: "Ice", amount: 1, unit: "cup", type: "ice" },
-        { name: "Olive", amount: 1, unit: "piece", type: "garnish" }
-      ],
-      isPopular: true,
-      alcoholContent: 40,
-      price: 12,
-      tags: ["classic", "gin", "strong"]
+      drinkName: "Whiskey (Peg)",
+      category: "spirits",
+      quantity: 2,
+      unitPrice: 150,
+      totalPrice: 300,
+      customerName: "John Smith",
+      tableNumber: 5,
+      servedBy: "Sarah",
+      timestamp: "2025-06-18T15:30:00Z",
+      paymentMethod: "card",
+      notes: "Double peg requested"
     },
     {
       id: 2,
-      name: "Mojito",
-      description: "Refreshing Cuban cocktail with mint and lime",
-      category: "tropical",
-      difficulty: "easy",
-      preparationTime: 5,
-      servingGlass: "Highball Glass",
-      garnish: "Fresh mint sprig and lime wheel",
-      instructions: [
-        "Muddle mint leaves gently in glass",
-        "Add lime juice and simple syrup",
-        "Fill glass with ice",
-        "Add rum and stir",
-        "Top with soda water",
-        "Garnish with mint and lime"
-      ],
-      ingredients: [
-        { name: "White Rum", amount: 50, unit: "ml", type: "spirit" },
-        { name: "Fresh Lime Juice", amount: 20, unit: "ml", type: "mixer" },
-        { name: "Simple Syrup", amount: 15, unit: "ml", type: "mixer" },
-        { name: "Fresh Mint", amount: 8, unit: "leaves", type: "garnish" },
-        { name: "Soda Water", amount: 100, unit: "ml", type: "mixer" },
-        { name: "Ice", amount: 1, unit: "cup", type: "ice" }
-      ],
-      isPopular: true,
-      alcoholContent: 15,
-      price: 10,
-      tags: ["tropical", "rum", "refreshing", "mint"]
+      drinkName: "Beer Bottle",
+      category: "beer",
+      quantity: 4,
+      unitPrice: 120,
+      totalPrice: 480,
+      tableNumber: 12,
+      servedBy: "Mike",
+      timestamp: "2025-06-18T16:15:00Z",
+      paymentMethod: "cash"
     },
     {
       id: 3,
-      name: "Old Fashioned",
-      description: "Classic whiskey cocktail with sugar and bitters",
-      category: "classic",
-      difficulty: "medium",
-      preparationTime: 4,
-      servingGlass: "Old Fashioned Glass",
-      garnish: "Orange peel and cherry",
-      instructions: [
-        "Add sugar cube to glass",
-        "Add 2-3 dashes of bitters",
-        "Muddle sugar and bitters",
-        "Add whiskey and stir",
-        "Add ice and stir again",
-        "Garnish with orange peel and cherry"
-      ],
-      ingredients: [
-        { name: "Bourbon Whiskey", amount: 60, unit: "ml", type: "spirit" },
-        { name: "Sugar Cube", amount: 1, unit: "piece", type: "mixer" },
-        { name: "Angostura Bitters", amount: 3, unit: "dashes", type: "mixer" },
-        { name: "Orange Peel", amount: 1, unit: "piece", type: "garnish" },
-        { name: "Cherry", amount: 1, unit: "piece", type: "garnish" },
-        { name: "Ice", amount: 1, unit: "cup", type: "ice" }
-      ],
-      isPopular: true,
-      alcoholContent: 35,
-      price: 14,
-      tags: ["classic", "whiskey", "strong", "bitter"]
+      drinkName: "Wine Glass",
+      category: "wine",
+      quantity: 1,
+      unitPrice: 200,
+      totalPrice: 200,
+      customerName: "Emma Davis",
+      tableNumber: 8,
+      servedBy: "Sarah",
+      timestamp: "2025-06-18T17:00:00Z",
+      paymentMethod: "upi"
     }
+  ];
+
+  // Stock movement history
+  const stockMovements: StockMovement[] = [
+    {
+      id: 1,
+      itemId: 5,
+      itemName: "Beer Bottles",
+      movementType: "sale",
+      quantity: -4,
+      previousStock: 24,
+      newStock: 20,
+      reason: "Served to Table 12",
+      timestamp: "2025-06-18T16:15:00Z",
+      performedBy: "Mike"
+    },
+    {
+      id: 2,
+      itemId: 7,
+      itemName: "Whiskey Bottle",
+      movementType: "sale",
+      quantity: -0.12,
+      previousStock: 0.75,
+      newStock: 0.63,
+      reason: "2 pegs served to Table 5",
+      timestamp: "2025-06-18T15:30:00Z",
+      performedBy: "Sarah"
+    },
+    {
+      id: 3,
+      itemId: 8,
+      itemName: "Wine Bottle",
+      movementType: "sale",
+      quantity: -0.15,
+      previousStock: 2.5,
+      newStock: 2.35,
+      reason: "1 glass served to Table 8",
+      timestamp: "2025-06-18T17:00:00Z",
+      performedBy: "Sarah"
+    }
+  ];
+
+  // Popular drinks menu for quick serving
+  const popularDrinks = [
+    { id: 1, name: "Beer Bottle", price: 120, category: "beer" },
+    { id: 2, name: "Whiskey Peg", price: 150, category: "spirits" },
+    { id: 3, name: "Wine Glass", price: 200, category: "wine" },
+    { id: 4, name: "Vodka Shot", price: 100, category: "spirits" },
+    { id: 5, name: "Rum & Coke", price: 180, category: "mixed" },
+    { id: 6, name: "Gin & Tonic", price: 170, category: "mixed" }
   ];
 
   // Mock bar orders data
@@ -212,8 +228,8 @@ export default function BarManagement() {
     lowStock: barItems.filter(item => parseFloat(item.currentStock) <= parseFloat(item.minStock)).length,
     outOfStock: barItems.filter(item => parseFloat(item.currentStock) === 0).length,
     totalValue: barItems.reduce((sum, item) => sum + (parseFloat(item.cost) * parseFloat(item.currentStock)), 0),
-    totalCocktails: cocktailRecipes.length,
-    popularCocktails: cocktailRecipes.filter(c => c.isPopular).length,
+    todaySales: drinkSales.reduce((sum, sale) => sum + sale.totalPrice, 0),
+    salesCount: drinkSales.length,
     pendingOrders: barOrders.filter(o => o.status === 'pending').length,
     preparingOrders: barOrders.filter(o => o.status === 'preparing').length
   };
