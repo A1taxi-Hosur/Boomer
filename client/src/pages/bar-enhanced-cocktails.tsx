@@ -93,6 +93,7 @@ export default function BarEnhancedCocktails() {
 
   const [inventoryForm, setInventoryForm] = useState<InsertInventory>({
     itemName: "",
+    category: "spirits",
     currentStock: "",
     minStock: "",
     unit: "ml",
@@ -232,9 +233,14 @@ export default function BarEnhancedCocktails() {
     }
   ];
 
-  const { data: inventory = [] } = useQuery<Inventory[]>({
+  const { data: allInventory = [] } = useQuery<Inventory[]>({
     queryKey: ["/api/inventory"],
   });
+
+  // Filter only bar-related inventory items
+  const inventory = allInventory.filter(item => 
+    item.category && ['spirits', 'mixers', 'garnish', 'bar_tools'].includes(item.category)
+  );
 
   // Serve cocktail with automatic inventory deduction
   const serveCocktailMutation = useMutation({
@@ -337,11 +343,9 @@ export default function BarEnhancedCocktails() {
         itemName: "",
         category: "spirits",
         currentStock: "",
+        minStock: "",
         unit: "ml",
-        minimumStock: "",
-        costPerUnit: "",
-        supplier: "",
-        expiryDate: null,
+        cost: "",
       });
     },
     onError: () => {
@@ -475,28 +479,20 @@ export default function BarEnhancedCocktails() {
                     <Label>Minimum Stock</Label>
                     <Input
                       type="number"
-                      value={inventoryForm.minimumStock}
-                      onChange={(e) => setInventoryForm({ ...inventoryForm, minimumStock: e.target.value })}
+                      value={inventoryForm.minStock}
+                      onChange={(e) => setInventoryForm({ ...inventoryForm, minStock: e.target.value })}
                       placeholder="100"
                     />
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4">
                   <div>
                     <Label>Cost per Unit (₹)</Label>
                     <Input
                       type="number"
-                      value={inventoryForm.costPerUnit}
-                      onChange={(e) => setInventoryForm({ ...inventoryForm, costPerUnit: e.target.value })}
+                      value={inventoryForm.cost}
+                      onChange={(e) => setInventoryForm({ ...inventoryForm, cost: e.target.value })}
                       placeholder="50"
-                    />
-                  </div>
-                  <div>
-                    <Label>Supplier</Label>
-                    <Input
-                      value={inventoryForm.supplier || ""}
-                      onChange={(e) => setInventoryForm({ ...inventoryForm, supplier: e.target.value })}
-                      placeholder="Supplier name"
                     />
                   </div>
                 </div>
@@ -690,7 +686,7 @@ export default function BarEnhancedCocktails() {
                 <TableBody>
                   {inventory.map((item) => {
                     const currentStock = parseFloat(item.currentStock);
-                    const minimumStock = parseFloat(item.minimumStock || "0");
+                    const minimumStock = parseFloat(item.minStock || "0");
                     const status = getStockStatus(currentStock, minimumStock);
                     const usedInCocktails = cocktailRecipes.filter(recipe => 
                       recipe.ingredients.some(ing => ing.inventoryId === item.id)

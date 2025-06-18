@@ -65,6 +65,7 @@ export const orderItems = pgTable("order_items", {
 export const inventory = pgTable("inventory", {
   id: serial("id").primaryKey(),
   itemName: text("item_name").notNull(),
+  category: text("category").notNull().default("food"), // food, spirits, mixers, garnish, bar_tools
   currentStock: decimal("current_stock", { precision: 10, scale: 3 }).notNull(),
   minStock: decimal("min_stock", { precision: 10, scale: 3 }).notNull(),
   unit: text("unit").notNull(), // kg, ltr, pcs, etc.
