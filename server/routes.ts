@@ -1,0 +1,287 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import {
+  insertMenuCategorySchema,
+  insertMenuItemSchema,
+  insertTableSchema,
+  createOrderWithItemsSchema,
+  updateOrderStatusSchema,
+  updateTableStatusSchema,
+  insertInventorySchema,
+  insertPromotionSchema,
+} from "@shared/schema";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Menu Categories
+  app.get("/api/menu-categories", async (req, res) => {
+    try {
+      const categories = await storage.getMenuCategories();
+      res.json(categories);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get menu categories" });
+    }
+  });
+
+  app.post("/api/menu-categories", async (req, res) => {
+    try {
+      const categoryData = insertMenuCategorySchema.parse(req.body);
+      const category = await storage.createMenuCategory(categoryData);
+      res.json(category);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid category data" });
+    }
+  });
+
+  // Menu Items
+  app.get("/api/menu-items", async (req, res) => {
+    try {
+      const { categoryId } = req.query;
+      if (categoryId) {
+        const items = await storage.getMenuItemsByCategory(Number(categoryId));
+        res.json(items);
+      } else {
+        const items = await storage.getMenuItems();
+        res.json(items);
+      }
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get menu items" });
+    }
+  });
+
+  app.get("/api/menu-items/:id", async (req, res) => {
+    try {
+      const item = await storage.getMenuItem(Number(req.params.id));
+      if (!item) {
+        return res.status(404).json({ message: "Menu item not found" });
+      }
+      res.json(item);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get menu item" });
+    }
+  });
+
+  app.post("/api/menu-items", async (req, res) => {
+    try {
+      const itemData = insertMenuItemSchema.parse(req.body);
+      const item = await storage.createMenuItem(itemData);
+      res.json(item);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid menu item data" });
+    }
+  });
+
+  app.patch("/api/menu-items/:id", async (req, res) => {
+    try {
+      const updates = req.body;
+      const item = await storage.updateMenuItem(Number(req.params.id), updates);
+      if (!item) {
+        return res.status(404).json({ message: "Menu item not found" });
+      }
+      res.json(item);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update menu item" });
+    }
+  });
+
+  // Tables
+  app.get("/api/tables", async (req, res) => {
+    try {
+      const tables = await storage.getTables();
+      res.json(tables);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get tables" });
+    }
+  });
+
+  app.get("/api/tables/:id", async (req, res) => {
+    try {
+      const table = await storage.getTable(Number(req.params.id));
+      if (!table) {
+        return res.status(404).json({ message: "Table not found" });
+      }
+      res.json(table);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get table" });
+    }
+  });
+
+  app.post("/api/tables", async (req, res) => {
+    try {
+      const tableData = insertTableSchema.parse(req.body);
+      const table = await storage.createTable(tableData);
+      res.json(table);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid table data" });
+    }
+  });
+
+  app.patch("/api/tables/:id/status", async (req, res) => {
+    try {
+      const { status } = updateTableStatusSchema.parse(req.body);
+      const table = await storage.updateTableStatus(Number(req.params.id), status);
+      if (!table) {
+        return res.status(404).json({ message: "Table not found" });
+      }
+      res.json(table);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid status update" });
+    }
+  });
+
+  // Orders
+  app.get("/api/orders", async (req, res) => {
+    try {
+      const { tableId } = req.query;
+      if (tableId) {
+        const orders = await storage.getOrdersByTable(Number(tableId));
+        res.json(orders);
+      } else {
+        const orders = await storage.getOrders();
+        res.json(orders);
+      }
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get orders" });
+    }
+  });
+
+  app.get("/api/orders/:id", async (req, res) => {
+    try {
+      const order = await storage.getOrderWithItems(Number(req.params.id));
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+      res.json(order);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get order" });
+    }
+  });
+
+  app.post("/api/orders", async (req, res) => {
+    try {
+      const orderData = createOrderWithItemsSchema.parse(req.body);
+      const order = await storage.createOrderWithItems(orderData);
+      res.json(order);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid order data" });
+    }
+  });
+
+  app.patch("/api/orders/:id/status", async (req, res) => {
+    try {
+      const { status } = updateOrderStatusSchema.parse(req.body);
+      const order = await storage.updateOrderStatus(Number(req.params.id), status);
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+      res.json(order);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid status update" });
+    }
+  });
+
+  app.patch("/api/order-items/:id/status", async (req, res) => {
+    try {
+      const { status } = updateOrderStatusSchema.parse(req.body);
+      const item = await storage.updateOrderItemStatus(Number(req.params.id), status);
+      if (!item) {
+        return res.status(404).json({ message: "Order item not found" });
+      }
+      res.json(item);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid status update" });
+    }
+  });
+
+  // Inventory
+  app.get("/api/inventory", async (req, res) => {
+    try {
+      const inventory = await storage.getInventory();
+      res.json(inventory);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get inventory" });
+    }
+  });
+
+  app.get("/api/inventory/low-stock", async (req, res) => {
+    try {
+      const lowStock = await storage.getLowStockItems();
+      res.json(lowStock);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get low stock items" });
+    }
+  });
+
+  app.post("/api/inventory", async (req, res) => {
+    try {
+      const itemData = insertInventorySchema.parse(req.body);
+      const item = await storage.createInventoryItem(itemData);
+      res.json(item);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid inventory item data" });
+    }
+  });
+
+  app.patch("/api/inventory/:id", async (req, res) => {
+    try {
+      const updates = req.body;
+      const item = await storage.updateInventoryItem(Number(req.params.id), updates);
+      if (!item) {
+        return res.status(404).json({ message: "Inventory item not found" });
+      }
+      res.json(item);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update inventory item" });
+    }
+  });
+
+  // Promotions
+  app.get("/api/promotions", async (req, res) => {
+    try {
+      const { active } = req.query;
+      if (active === "true") {
+        const promotions = await storage.getActivePromotions();
+        res.json(promotions);
+      } else {
+        const promotions = await storage.getPromotions();
+        res.json(promotions);
+      }
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get promotions" });
+    }
+  });
+
+  app.post("/api/promotions", async (req, res) => {
+    try {
+      const promotionData = insertPromotionSchema.parse(req.body);
+      const promotion = await storage.createPromotion(promotionData);
+      res.json(promotion);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid promotion data" });
+    }
+  });
+
+  // Analytics
+  app.get("/api/analytics/daily-sales", async (req, res) => {
+    try {
+      const { date } = req.query;
+      const targetDate = date ? new Date(date as string) : undefined;
+      const sales = await storage.getDailySales(targetDate);
+      res.json(sales);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get daily sales" });
+    }
+  });
+
+  app.get("/api/analytics/table-occupancy", async (req, res) => {
+    try {
+      const occupancy = await storage.getTableOccupancy();
+      res.json(occupancy);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get table occupancy" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
