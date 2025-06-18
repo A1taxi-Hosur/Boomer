@@ -35,7 +35,7 @@ export default function KOTSimple() {
   }, []);
 
   // Auto-refresh orders every 15 seconds for real-time updates
-  const { data: orders = [], refetch } = useQuery<Order[]>({
+  const { data: orders = [], refetch } = useQuery<OrderWithItems[]>({
     queryKey: ["/api/orders"],
     refetchInterval: 15000,
     staleTime: 5000,
@@ -74,15 +74,7 @@ export default function KOTSimple() {
     });
   };
 
-  const OrderCard = ({ order }: { order: Order }) => {
-    const { data: orderDetails, isLoading } = useQuery<OrderWithItems>({
-      queryKey: ["/api/orders", order.id],
-      queryFn: async () => {
-        const response = await apiRequest("GET", `/api/orders/${order.id}`);
-        return response.json();
-      },
-      staleTime: 10000,
-    });
+  const OrderCard = ({ order }: { order: OrderWithItems }) => {
 
     const elapsedTime = getElapsedTime(order.createdAt);
     const isUrgent = order.createdAt && 
@@ -124,14 +116,9 @@ export default function KOTSimple() {
 
         <CardContent className="space-y-4">
           {/* Order Items */}
-          {isLoading ? (
-            <div className="animate-pulse space-y-3">
-              <div className="h-6 bg-gray-200 rounded w-3/4"></div>
-              <div className="h-6 bg-gray-200 rounded w-1/2"></div>
-            </div>
-          ) : orderDetails ? (
+          {order.items && order.items.length > 0 ? (
             <div className="space-y-3">
-              {orderDetails.items.map((item, index) => (
+              {order.items.map((item: OrderItem & { menuItem: MenuItem }, index: number) => (
                 <div key={index} className="flex justify-between items-center p-4 bg-white rounded-lg border shadow-sm">
                   <div className="flex-1">
                     <p className="font-semibold text-lg">{item.menuItem?.name || "Unknown Item"}</p>
@@ -147,7 +134,7 @@ export default function KOTSimple() {
             </div>
           ) : (
             <div className="text-center py-4 text-gray-500">
-              Loading order details...
+              No items available for this order
             </div>
           )}
 

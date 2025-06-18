@@ -84,13 +84,13 @@ export default function Dashboard() {
           <RecentOrders orders={orders} onViewOrder={handleViewOrder} />
 
           <div className="space-y-6">
+            <TableStatus tables={tables} onTableClick={handleTableClick} />
             <QuickActions
               onNewOrder={handleNewOrder}
               onPrintKOT={handlePrintKOT}
               onGenerateQR={handleGenerateQR}
               onSendPromo={handleSendPromo}
             />
-            <TableStatus tables={tables} onTableClick={handleTableClick} />
           </div>
         </div>
 
