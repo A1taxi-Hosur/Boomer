@@ -162,9 +162,13 @@ export const createOrderWithItemsSchema = z.object({
   customerName: z.string().optional(),
   customerPhone: z.string().optional(),
   orderType: z.enum(["dine_in", "takeaway", "delivery"]),
+  subtotal: z.string(),
+  tax: z.string(),
+  total: z.string(),
   items: z.array(z.object({
     menuItemId: z.number(),
     quantity: z.number().min(1),
+    price: z.number(),
     notes: z.string().optional(),
   })),
   notes: z.string().optional(),

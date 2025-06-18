@@ -144,7 +144,7 @@ export class DatabaseStorage implements IStorage {
             quantity: item.quantity,
             unitPrice: unitPrice,
             total: itemTotal,
-            notes: item.notes || null,
+            notes: (item as any).notes || null,
             status: "pending" as const
           };
         });
@@ -261,14 +261,21 @@ export class DatabaseStorage implements IStorage {
 
   async createOrderWithItems(orderData: CreateOrderWithItems): Promise<Order> {
     const orderNumber = `ORD${Date.now().toString().slice(-5)}`;
-    const totalAmount = orderData.items.reduce((sum, item) => sum + (parseFloat(item.price) * item.quantity), 0);
+
+    // Calculate totals from items if not provided
+    const subtotal = orderData.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const tax = subtotal * 0.18; // 18% tax
+    const total = subtotal + tax;
 
     const [order] = await db.insert(orders).values({
       orderNumber,
       tableId: orderData.tableId,
       customerName: orderData.customerName,
+      customerPhone: orderData.customerPhone,
       orderType: orderData.orderType,
-      totalAmount: totalAmount.toString(),
+      subtotal: orderData.subtotal || subtotal.toString(),
+      tax: orderData.tax || tax.toString(),
+      total: orderData.total || total.toString(),
       status: "pending",
       notes: orderData.notes
     }).returning();
@@ -277,8 +284,9 @@ export class DatabaseStorage implements IStorage {
       orderId: order.id,
       menuItemId: item.menuItemId,
       quantity: item.quantity,
-      price: item.price,
-      notes: item.notes,
+      unitPrice: item.price.toString(),
+      total: (item.quantity * item.price).toString(),
+      notes: item.notes || null,
       status: "pending" as const
     }));
 
@@ -352,8 +360,8 @@ export class DatabaseStorage implements IStorage {
   async getActivePromotions(): Promise<Promotion[]> {
     const now = new Date();
     return await db.select().from(promotions).where(and(
-      gte(promotions.endDate, now),
-      eq(promotions.active, true)
+      gte(promotions.validUntil, now),
+      eq(promotions.isActive, true)
     ));
   }
 
@@ -374,7 +382,7 @@ export class DatabaseStorage implements IStorage {
       lt(orders.createdAt, nextDay)
     ));
 
-    const total = todaysOrders.reduce((sum, order) => sum + parseFloat(order.totalAmount || "0"), 0);
+    const total = todaysOrders.reduce((sum, order) => sum + parseFloat(order.total || "0"), 0);
     return { total, orders: todaysOrders.length };
   }
 
