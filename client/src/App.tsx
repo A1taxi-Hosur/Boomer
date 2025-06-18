@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/dashboard";
 import Orders from "@/pages/orders";
+import KOT from "@/pages/kot";
 import Menu from "@/pages/menu";
 import Tables from "@/pages/tables";
 import Inventory from "@/pages/inventory";
@@ -20,6 +21,7 @@ function Router() {
         <Switch>
           <Route path="/" component={Dashboard} />
           <Route path="/orders" component={Orders} />
+          <Route path="/kot" component={KOT} />
           <Route path="/menu" component={Menu} />
           <Route path="/tables" component={Tables} />
           <Route path="/inventory" component={Inventory} />

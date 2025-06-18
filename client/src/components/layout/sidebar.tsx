@@ -10,11 +10,13 @@ import {
   Megaphone,
   Settings,
   User,
+  ChefHat,
 } from "lucide-react";
 
 const navigation = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
   { name: "Orders", href: "/orders", icon: Receipt },
+  { name: "KOT Kitchen", href: "/kot", icon: ChefHat },
   { name: "Menu", href: "/menu", icon: UtensilsCrossed },
   { name: "Tables", href: "/tables", icon: Armchair },
   { name: "Inventory", href: "/inventory", icon: Package },

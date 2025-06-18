@@ -155,7 +155,7 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = this.currentUserId++;
-    const user: User = { ...insertUser, id, createdAt: new Date() };
+    const user: User = { ...insertUser, id, role: insertUser.role || "staff", createdAt: new Date() };
     this.users.set(id, user);
     return user;
   }
@@ -167,7 +167,7 @@ export class MemStorage implements IStorage {
 
   async createMenuCategory(category: InsertMenuCategory): Promise<MenuCategory> {
     const id = this.currentCategoryId++;
-    const newCategory: MenuCategory = { ...category, id };
+    const newCategory: MenuCategory = { ...category, id, displayOrder: category.displayOrder ?? null };
     this.menuCategories.set(id, newCategory);
     return newCategory;
   }
@@ -187,7 +187,15 @@ export class MemStorage implements IStorage {
 
   async createMenuItem(item: InsertMenuItem): Promise<MenuItem> {
     const id = this.currentMenuItemId++;
-    const newItem: MenuItem = { ...item, id };
+    const newItem: MenuItem = { 
+      ...item, 
+      id,
+      description: item.description ?? null,
+      categoryId: item.categoryId ?? null,
+      isAvailable: item.isAvailable ?? true,
+      imageUrl: item.imageUrl ?? null,
+      preparationTime: item.preparationTime ?? null
+    };
     this.menuItems.set(id, newItem);
     return newItem;
   }
@@ -211,7 +219,12 @@ export class MemStorage implements IStorage {
 
   async createTable(table: InsertTable): Promise<Table> {
     const id = this.currentTableId++;
-    const newTable: Table = { ...table, id };
+    const newTable: Table = { 
+      ...table, 
+      id,
+      status: table.status || "available",
+      qrCode: table.qrCode ?? null
+    };
     this.tables.set(id, newTable);
     return newTable;
   }
@@ -389,7 +402,14 @@ export class MemStorage implements IStorage {
 
   async createPromotion(promotion: InsertPromotion): Promise<Promotion> {
     const id = this.currentPromotionId++;
-    const newPromotion: Promotion = { ...promotion, id };
+    const newPromotion: Promotion = { 
+      ...promotion, 
+      id,
+      description: promotion.description ?? null,
+      qrCode: promotion.qrCode ?? null,
+      minOrderValue: promotion.minOrderValue ?? null,
+      isActive: promotion.isActive ?? true
+    };
     this.promotions.set(id, newPromotion);
     return newPromotion;
   }
