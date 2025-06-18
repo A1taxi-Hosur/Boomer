@@ -21,6 +21,7 @@ import {
   MessageSquare,
   Bell,
   CreditCard,
+  Smartphone,
 } from "lucide-react";
 
 const navigation = [
@@ -39,6 +40,7 @@ const navigation = [
       { name: "Tables", href: "/tables", icon: Armchair },
       { name: "Reservations", href: "/reservations", icon: Calendar },
       { name: "Bar Management", href: "/bar", icon: Wine },
+      { name: "Delivery Integration", href: "/delivery", icon: Smartphone },
     ]
   },
   {

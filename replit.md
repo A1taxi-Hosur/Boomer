@@ -44,12 +44,14 @@ This is a comprehensive full-stack restaurant and bar management system built wi
 - **Tables**: Table status and capacity management
 - **Reservations**: Guest booking and table reservation system
 - **Bar Management**: Bar inventory, drinks, and stock level management
+- **Delivery Integration**: Online delivery platform management (Zomato, Swiggy)
 - **Inventory**: General stock tracking and low-stock alerts
 - **Staff Management**: Employee management, roles, schedules, and permissions
 - **Suppliers**: Vendor management, orders, and supplier relationships
 - **Reports**: Analytics and business intelligence
 - **Promotions**: Discount and promotion management system
 - **Loyalty Program**: Customer loyalty, rewards, and membership tiers
+- **Notifications**: System alerts and notification management
 - **Settings**: System configuration and restaurant settings
 
 ### UI Components
@@ -124,6 +126,13 @@ Changelog:
   * Shift Management: staff scheduling and assignments
   * Feedback Management: customer reviews and response system
   * Enhanced UI with better visual hierarchy and user experience
+- June 18, 2025. Added delivery integration and notifications:
+  * Delivery Integration: Comprehensive Zomato/Swiggy order management
+  * Platform-specific order tracking and status updates
+  * Revenue analytics and platform performance metrics
+  * API integration settings for automated order sync
+  * Notifications Management: Real-time alerts and system notifications
+  * Fixed order creation functionality - confirmed working with test orders
 ```
 
 ## User Preferences
