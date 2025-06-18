@@ -15,7 +15,7 @@ import Reports from "@/pages/reports";
 import Promotions from "@/pages/promotions";
 import Settings from "@/pages/settings";
 import BarManagement from "@/pages/bar-enhanced-cocktails";
-import RestaurantManagement from "@/pages/restaurant-management";
+import RestaurantManagement from "@/pages/restaurant-management-enhanced";
 import StaffManagement from "@/pages/staff";
 import Reservations from "@/pages/reservations";
 import Suppliers from "@/pages/suppliers";

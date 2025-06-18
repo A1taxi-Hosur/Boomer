@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { Plus, Users, Clock, DollarSign, MessageSquare, CreditCard, CheckCircle, XCircle, AlertTriangle, Eye, Edit, Receipt, Star, Coffee, Wine } from "lucide-react";
+import { Plus, Users, Clock, DollarSign, MessageSquare, CreditCard, CheckCircle, XCircle, AlertTriangle, Eye, Edit, Receipt, Star, Coffee, Wine, Activity, TrendingUp, BarChart3, ChefHat, Utensils, Timer, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
