@@ -405,7 +405,8 @@ export default function BarEnhancedCocktails() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="flex-1 overflow-y-auto">
+      <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Enhanced Bar Management</h1>
@@ -1251,6 +1252,7 @@ export default function BarEnhancedCocktails() {
           </div>
         </DialogContent>
       </Dialog>
+      </div>
     </div>
   );
 }

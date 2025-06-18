@@ -171,7 +171,8 @@ export default function SuppliersManagement() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="flex-1 overflow-y-auto">
+      <div className="p-6 space-y-6">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Suppliers Management</h1>
