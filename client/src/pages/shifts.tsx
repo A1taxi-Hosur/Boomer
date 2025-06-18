@@ -310,6 +310,7 @@ export default function ShiftsManagement() {
           </Card>
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }

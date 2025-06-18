@@ -434,6 +434,7 @@ export default function NotificationsManagement() {
           </Card>
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }

@@ -528,6 +528,7 @@ export default function LoyaltyProgram() {
           </Card>
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }

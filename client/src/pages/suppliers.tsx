@@ -455,6 +455,7 @@ export default function SuppliersManagement() {
           </Table>
         </CardContent>
       </Card>
+      </div>
     </div>
   );
 }

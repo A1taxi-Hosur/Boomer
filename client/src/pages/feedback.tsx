@@ -445,6 +445,7 @@ export default function FeedbackManagement() {
           </Card>
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }
