@@ -20,6 +20,7 @@ import Suppliers from "@/pages/suppliers";
 import LoyaltyProgram from "@/pages/loyalty";
 import ShiftsManagement from "@/pages/shifts";
 import FeedbackManagement from "@/pages/feedback";
+import NotificationsManagement from "@/pages/notifications";
 import Sidebar from "@/components/layout/sidebar";
 
 function Router() {
@@ -43,6 +44,7 @@ function Router() {
           <Route path="/promotions" component={Promotions} />
           <Route path="/loyalty" component={LoyaltyProgram} />
           <Route path="/feedback" component={FeedbackManagement} />
+          <Route path="/notifications" component={NotificationsManagement} />
           <Route path="/settings" component={Settings} />
           <Route component={NotFound} />
         </Switch>
