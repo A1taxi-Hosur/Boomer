@@ -106,7 +106,7 @@ export default function RestaurantManagement() {
         itemCount: 0 // Simplified for now
       })),
       totalBill,
-      occupiedSince: tableOrders.length > 0 ? tableOrders[0].createdAt?.toISOString() : undefined,
+      occupiedSince: tableOrders.length > 0 ? new Date(tableOrders[0].createdAt || '').toISOString() : undefined,
       customerCount: table.capacity
     };
   });
@@ -355,7 +355,7 @@ export default function RestaurantManagement() {
                           {table.orders.map((order) => (
                             <div key={order.id} className="flex justify-between items-center text-xs">
                               <span className="flex items-center gap-1">
-                                {order.type === 'dine_in' ? <Coffee className="h-3 w-3" /> : <Wine className="h-3 w-3" />}
+                                {order.orderType === 'dine_in' ? <Coffee className="h-3 w-3" /> : <Wine className="h-3 w-3" />}
                                 Order #{order.orderNumber.slice(-4)}
                               </span>
                               <Badge className={getOrderStatusColor(order.status)} variant="outline">
