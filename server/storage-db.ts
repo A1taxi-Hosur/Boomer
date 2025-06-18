@@ -15,8 +15,10 @@ import { eq, and, gte, lt, desc } from "drizzle-orm";
 import type { IStorage } from "./storage";
 
 export class DatabaseStorage implements IStorage {
+  private initPromise: Promise<void>;
+
   constructor() {
-    this.initializeData();
+    this.initPromise = this.initializeData();
   }
 
   private async initializeData() {
@@ -156,8 +158,13 @@ export class DatabaseStorage implements IStorage {
     }
   }
 
+  private async ensureInitialized(): Promise<void> {
+    await this.initPromise;
+  }
+
   // Users
   async getUser(id: number): Promise<User | undefined> {
+    await this.ensureInitialized();
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user || undefined;
   }
