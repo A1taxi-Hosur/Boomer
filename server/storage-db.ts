@@ -377,7 +377,7 @@ export class DatabaseStorage implements IStorage {
 
   async deletePromotion(id: number): Promise<boolean> {
     const result = await db.delete(promotions).where(eq(promotions.id, id));
-    return result.count > 0;
+    return result.rowCount > 0;
   }
 
   // Analytics

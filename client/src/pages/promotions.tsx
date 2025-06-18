@@ -223,7 +223,7 @@ export default function Promotions() {
                         <Label htmlFor="description">Description</Label>
                         <Textarea
                           id="description"
-                          value={promotionForm.description}
+                          value={promotionForm.description || ""}
                           onChange={(e) => setPromotionForm({ ...promotionForm, description: e.target.value })}
                           placeholder="Promotion description"
                           rows={3}
@@ -270,7 +270,7 @@ export default function Promotions() {
                           type="number"
                           min="0"
                           step="0.01"
-                          value={promotionForm.minOrderValue}
+                          value={promotionForm.minOrderValue || ""}
                           onChange={(e) => setPromotionForm({ ...promotionForm, minOrderValue: e.target.value })}
                           placeholder="No minimum"
                         />
@@ -280,7 +280,7 @@ export default function Promotions() {
                         <Label htmlFor="qrCode">QR Code</Label>
                         <Input
                           id="qrCode"
-                          value={promotionForm.qrCode}
+                          value={promotionForm.qrCode || ""}
                           onChange={(e) => setPromotionForm({ ...promotionForm, qrCode: e.target.value })}
                           placeholder="QR code for promotion"
                         />
@@ -309,7 +309,7 @@ export default function Promotions() {
                       <div className="col-span-2 flex items-center space-x-2">
                         <Switch
                           id="isActive"
-                          checked={promotionForm.isActive}
+                          checked={promotionForm.isActive || false}
                           onCheckedChange={(checked) => setPromotionForm({ ...promotionForm, isActive: checked })}
                         />
                         <Label htmlFor="isActive">Active</Label>

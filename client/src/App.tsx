@@ -11,6 +11,8 @@ import Menu from "@/pages/menu";
 import Tables from "@/pages/tables";
 import Inventory from "@/pages/inventory";
 import Reports from "@/pages/reports";
+import Promotions from "@/pages/promotions";
+import Settings from "@/pages/settings";
 import Sidebar from "@/components/layout/sidebar";
 
 function Router() {
@@ -26,6 +28,8 @@ function Router() {
           <Route path="/tables" component={Tables} />
           <Route path="/inventory" component={Inventory} />
           <Route path="/reports" component={Reports} />
+          <Route path="/promotions" component={Promotions} />
+          <Route path="/settings" component={Settings} />
           <Route component={NotFound} />
         </Switch>
       </div>
