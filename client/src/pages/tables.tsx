@@ -8,18 +8,42 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Plus, Users, Clock, QrCode } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
+import { Textarea } from "@/components/ui/textarea";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Plus, Users, Clock, QrCode, Receipt, CreditCard, Printer, Calculator, DollarSign, CheckCircle, AlertCircle } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import OrderModal from "@/components/order/order-modal";
-import type { Table, InsertTable } from "@shared/schema";
+import type { Table, InsertTable, Order, OrderItem, MenuItem } from "@shared/schema";
 import type { TableStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
+
+interface BillData {
+  tableId: number;
+  orders: (Order & { items: (OrderItem & { menuItem: MenuItem })[] })[];
+  subtotal: number;
+  tax: number;
+  discount: number;
+  total: number;
+  paymentMethod: 'cash' | 'card' | 'upi' | 'split';
+  customerName?: string;
+  customerPhone?: string;
+  notes?: string;
+}
 
 export default function Tables() {
   const [isAddTableOpen, setIsAddTableOpen] = useState(false);
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+  const [isBillingModalOpen, setIsBillingModalOpen] = useState(false);
   const [selectedTableId, setSelectedTableId] = useState<number | undefined>();
+  const [selectedBillingTable, setSelectedBillingTable] = useState<Table | null>(null);
+  const [billData, setBillData] = useState<BillData | null>(null);
+  const [discountAmount, setDiscountAmount] = useState(0);
+  const [paymentMethod, setPaymentMethod] = useState<'cash' | 'card' | 'upi' | 'split'>('cash');
+  const [customerDetails, setCustomerDetails] = useState({ name: '', phone: '' });
+  const [billNotes, setBillNotes] = useState('');
   const [tableForm, setTableForm] = useState<InsertTable>({
     number: 1,
     capacity: 4,
@@ -30,6 +54,17 @@ export default function Tables() {
 
   const { data: tables = [] } = useQuery<Table[]>({
     queryKey: ["/api/tables"],
+  });
+
+  // Query for table orders when billing modal is open
+  const { data: tableOrders = [] } = useQuery<(Order & { items: (OrderItem & { menuItem: MenuItem })[] })[]>({
+    queryKey: ["/api/tables", selectedBillingTable?.id, "orders"],
+    enabled: !!selectedBillingTable && !!isBillingModalOpen,
+    queryFn: async () => {
+      const response = await fetch(`/api/tables/${selectedBillingTable!.id}/orders`);
+      if (!response.ok) throw new Error('Failed to fetch table orders');
+      return response.json();
+    },
   });
 
   const createTableMutation = useMutation({
@@ -60,6 +95,30 @@ export default function Tables() {
     },
   });
 
+  const processBillMutation = useMutation({
+    mutationFn: async (billData: BillData) => {
+      const response = await fetch("/api/billing/process", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(billData),
+      });
+      if (!response.ok) throw new Error("Failed to process bill");
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({ title: "Bill processed successfully" });
+      queryClient.invalidateQueries({ queryKey: ["/api/tables"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/orders"] });
+      setIsBillingModalOpen(false);
+      setBillData(null);
+      setSelectedBillingTable(null);
+      resetBillingForm();
+    },
+    onError: () => {
+      toast({ title: "Failed to process bill", variant: "destructive" });
+    },
+  });
+
   const resetForm = () => {
     setTableForm({
       number: Math.max(...tables.map(t => t.number), 0) + 1,
@@ -67,6 +126,122 @@ export default function Tables() {
       status: "available",
       qrCode: null,
     });
+  };
+
+  const resetBillingForm = () => {
+    setDiscountAmount(0);
+    setPaymentMethod('cash');
+    setCustomerDetails({ name: '', phone: '' });
+    setBillNotes('');
+  };
+
+  const calculateBill = () => {
+    if (!tableOrders.length) return null;
+
+    const subtotal = tableOrders.reduce((total, order) => 
+      total + order.items.reduce((orderTotal, item) => 
+        orderTotal + (item.quantity * parseFloat(item.price)), 0), 0);
+    
+    const tax = subtotal * 0.18; // 18% tax
+    const discount = discountAmount;
+    const total = subtotal + tax - discount;
+
+    return {
+      tableId: selectedBillingTable!.id,
+      orders: tableOrders,
+      subtotal,
+      tax,
+      discount,
+      total,
+      paymentMethod,
+      customerName: customerDetails.name || undefined,
+      customerPhone: customerDetails.phone || undefined,
+      notes: billNotes || undefined,
+    };
+  };
+
+  const handleOpenBilling = (table: Table) => {
+    setSelectedBillingTable(table);
+    setIsBillingModalOpen(true);
+    resetBillingForm();
+  };
+
+  const handleProcessBill = () => {
+    const bill = calculateBill();
+    if (!bill) {
+      toast({ title: "No orders found for this table", variant: "destructive" });
+      return;
+    }
+    
+    if (bill.total <= 0) {
+      toast({ title: "Bill total must be greater than 0", variant: "destructive" });
+      return;
+    }
+
+    processBillMutation.mutate(bill);
+  };
+
+  const handlePrintBill = () => {
+    const bill = calculateBill();
+    if (!bill) return;
+
+    // Create a printable bill format
+    const printContent = `
+      <div style="font-family: monospace; max-width: 300px; margin: 0 auto;">
+        <div style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 10px;">
+          <h2>Boomer's Club</h2>
+          <p>Restaurant & Bar</p>
+        </div>
+        <div style="margin-bottom: 10px;">
+          <p><strong>Table:</strong> ${selectedBillingTable?.number}</p>
+          <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+          <p><strong>Time:</strong> ${new Date().toLocaleTimeString()}</p>
+          ${bill.customerName ? `<p><strong>Customer:</strong> ${bill.customerName}</p>` : ''}
+          ${bill.customerPhone ? `<p><strong>Phone:</strong> ${bill.customerPhone}</p>` : ''}
+        </div>
+        <div style="border-bottom: 1px solid #000; margin-bottom: 10px;"></div>
+        <div style="margin-bottom: 10px;">
+          ${bill.orders.map(order => 
+            order.items.map(item => 
+              `<div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <span>${item.menuItem.name} x ${item.quantity}</span>
+                <span>₹${(item.quantity * parseFloat(item.price)).toFixed(2)}</span>
+              </div>`
+            ).join('')
+          ).join('')}
+        </div>
+        <div style="border-bottom: 1px solid #000; margin-bottom: 10px;"></div>
+        <div style="margin-bottom: 10px;">
+          <div style="display: flex; justify-content: space-between;">
+            <span>Subtotal:</span>
+            <span>₹${bill.subtotal.toFixed(2)}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span>Tax (18%):</span>
+            <span>₹${bill.tax.toFixed(2)}</span>
+          </div>
+          ${bill.discount > 0 ? `<div style="display: flex; justify-content: space-between;">
+            <span>Discount:</span>
+            <span>-₹${bill.discount.toFixed(2)}</span>
+          </div>` : ''}
+          <div style="display: flex; justify-content: space-between; font-weight: bold; border-top: 1px solid #000; padding-top: 5px;">
+            <span>Total:</span>
+            <span>₹${bill.total.toFixed(2)}</span>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+          <p>Payment Method: ${bill.paymentMethod.toUpperCase()}</p>
+          <p>Thank you for dining with us!</p>
+        </div>
+      </div>
+    `;
+
+    const printWindow = window.open('', '_blank');
+    if (printWindow) {
+      printWindow.document.write(printContent);
+      printWindow.document.close();
+      printWindow.print();
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -268,9 +443,23 @@ export default function Tables() {
                 )}
 
                 {table.status === "occupied" && (
-                  <div className="mt-2 text-xs text-gray-500 flex items-center">
-                    <Clock className="h-3 w-3 mr-1" />
-                    <span>Active order</span>
+                  <div className="mt-2 space-y-2">
+                    <div className="text-xs text-gray-500 flex items-center">
+                      <Clock className="h-3 w-3 mr-1" />
+                      <span>Active order</span>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="w-full"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleOpenBilling(table);
+                      }}
+                    >
+                      <Receipt className="h-3 w-3 mr-1" />
+                      Generate Bill
+                    </Button>
                   </div>
                 )}
               </CardContent>
