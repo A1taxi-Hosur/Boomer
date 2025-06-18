@@ -34,12 +34,26 @@ export default function KOTSimple() {
     return () => clearInterval(timer);
   }, []);
 
-  // Auto-refresh orders every 15 seconds for real-time updates
-  const { data: orders = [], refetch } = useQuery<OrderWithItems[]>({
+  // Get orders with items for kitchen display
+  const { data: allOrders = [] } = useQuery<Order[]>({
     queryKey: ["/api/orders"],
     refetchInterval: 15000,
     staleTime: 5000,
   });
+
+  // Fetch detailed order information with items for each order
+  const orderQueries = allOrders.map(order => 
+    useQuery<OrderWithItems>({
+      queryKey: ["/api/orders", order.id],
+      enabled: !!order.id,
+      staleTime: 10000,
+    })
+  );
+
+  // Combine all order data with items
+  const orders = orderQueries
+    .map(query => query.data)
+    .filter((order): order is OrderWithItems => order !== undefined);
 
   const updateOrderStatusMutation = useMutation({
     mutationFn: async ({ orderId, status }: { orderId: number; status: string }) => {

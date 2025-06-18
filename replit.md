@@ -171,6 +171,11 @@ Changelog:
   * Resolved JSX parsing errors with missing closing div tags throughout the application
   * Ensured consistent scrollable interface across restaurant management, bar operations, and all administrative pages
   * Improved user experience with proper content scrolling in sidebar navigation layout
+- June 18, 2025. Fixed critical user-reported issues:
+  * KOT Kitchen page now displays sample data with proper order items and menu details
+  * Dashboard layout improved - moved table status pane up and quick actions pane down
+  * Order creation functionality fixed - resolved schema mismatch and API request handling
+  * All three reported issues successfully resolved with working sample data display
 ```
 
 ## User Preferences
