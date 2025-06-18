@@ -45,14 +45,36 @@ interface StockMovement {
   performedBy: string;
 }
 
+interface CocktailRecipe {
+  id: number;
+  name: string;
+  description: string;
+  category: string;
+  price: number;
+  alcoholContent: number;
+  ingredients: {
+    inventoryId: number;
+    itemName: string;
+    quantity: number;
+    unit: string;
+    type: 'spirit' | 'mixer' | 'garnish' | 'other';
+  }[];
+  preparationSteps: string[];
+  glassType: string;
+  garnish: string;
+  difficulty: 'easy' | 'medium' | 'hard';
+  preparationTime: number;
+}
+
 interface BarOrder {
   id: number;
   orderNumber: string;
-  drinks: {
-    drinkId: number;
+  cocktails: {
+    recipeId: number;
     name: string;
     quantity: number;
     price: number;
+    customizations?: string[];
   }[];
   status: 'pending' | 'preparing' | 'ready' | 'served';
   totalAmount: number;
@@ -63,14 +85,19 @@ interface BarOrder {
 }
 
 export default function BarManagement() {
-  const [selectedTab, setSelectedTab] = useState("serving");
+  const [selectedTab, setSelectedTab] = useState("cocktails");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [serveForm, setServeForm] = useState({
-    drinkId: "",
+  const [selectedRecipe, setSelectedRecipe] = useState<CocktailRecipe | null>(null);
+  const [isRecipeModalOpen, setIsRecipeModalOpen] = useState(false);
+  const [isServingModalOpen, setIsServingModalOpen] = useState(false);
+  
+  const [cocktailForm, setCocktailForm] = useState({
+    recipeId: "",
     quantity: "1",
     customerName: "",
     tableNumber: "",
     paymentMethod: "cash" as 'cash' | 'card' | 'upi',
+    customizations: [] as string[],
     notes: ""
   });
 
@@ -80,6 +107,107 @@ export default function BarManagement() {
     quantity: "",
     reason: ""
   });
+
+  // Cocktail recipes with inventory ingredient mapping
+  const cocktailRecipes: CocktailRecipe[] = [
+    {
+      id: 1,
+      name: "Classic Mojito",
+      description: "Refreshing rum cocktail with mint and lime",
+      category: "rum",
+      price: 350,
+      alcoholContent: 12,
+      ingredients: [
+        { inventoryId: 11, itemName: "White Rum", quantity: 60, unit: "ml", type: "spirit" },
+        { inventoryId: 12, itemName: "Fresh Lime Juice", quantity: 30, unit: "ml", type: "mixer" },
+        { inventoryId: 13, itemName: "Sugar Syrup", quantity: 20, unit: "ml", type: "mixer" },
+        { inventoryId: 14, itemName: "Fresh Mint", quantity: 10, unit: "leaves", type: "garnish" },
+        { inventoryId: 15, itemName: "Soda Water", quantity: 100, unit: "ml", type: "mixer" }
+      ],
+      preparationSteps: [
+        "Muddle mint leaves with lime juice and sugar syrup",
+        "Add white rum and stir",
+        "Fill with ice and top with soda water",
+        "Garnish with mint sprig and lime wheel"
+      ],
+      glassType: "Highball",
+      garnish: "Mint sprig, lime wheel",
+      difficulty: "easy",
+      preparationTime: 3
+    },
+    {
+      id: 2,
+      name: "Old Fashioned",
+      description: "Classic whiskey cocktail with bitters and sugar",
+      category: "whiskey",
+      price: 450,
+      alcoholContent: 25,
+      ingredients: [
+        { inventoryId: 16, itemName: "Bourbon Whiskey", quantity: 60, unit: "ml", type: "spirit" },
+        { inventoryId: 17, itemName: "Simple Syrup", quantity: 10, unit: "ml", type: "mixer" },
+        { inventoryId: 18, itemName: "Angostura Bitters", quantity: 3, unit: "dashes", type: "other" },
+        { inventoryId: 19, itemName: "Orange Peel", quantity: 1, unit: "piece", type: "garnish" }
+      ],
+      preparationSteps: [
+        "Add simple syrup and bitters to glass",
+        "Add bourbon and stir with ice",
+        "Strain over large ice cube",
+        "Express orange peel oils and garnish"
+      ],
+      glassType: "Rocks",
+      garnish: "Orange peel",
+      difficulty: "medium",
+      preparationTime: 4
+    },
+    {
+      id: 3,
+      name: "Cosmopolitan",
+      description: "Elegant vodka cocktail with cranberry and lime",
+      category: "vodka",
+      price: 400,
+      alcoholContent: 18,
+      ingredients: [
+        { inventoryId: 20, itemName: "Vodka", quantity: 45, unit: "ml", type: "spirit" },
+        { inventoryId: 21, itemName: "Triple Sec", quantity: 15, unit: "ml", type: "spirit" },
+        { inventoryId: 22, itemName: "Cranberry Juice", quantity: 30, unit: "ml", type: "mixer" },
+        { inventoryId: 12, itemName: "Fresh Lime Juice", quantity: 15, unit: "ml", type: "mixer" }
+      ],
+      preparationSteps: [
+        "Add all ingredients to shaker with ice",
+        "Shake vigorously for 15 seconds",
+        "Strain into chilled martini glass",
+        "Garnish with lime wheel"
+      ],
+      glassType: "Martini",
+      garnish: "Lime wheel",
+      difficulty: "easy",
+      preparationTime: 2
+    },
+    {
+      id: 4,
+      name: "Whiskey Sour",
+      description: "Balanced whiskey cocktail with lemon and egg white",
+      category: "whiskey",
+      price: 380,
+      alcoholContent: 20,
+      ingredients: [
+        { inventoryId: 16, itemName: "Bourbon Whiskey", quantity: 60, unit: "ml", type: "spirit" },
+        { inventoryId: 23, itemName: "Fresh Lemon Juice", quantity: 30, unit: "ml", type: "mixer" },
+        { inventoryId: 13, itemName: "Sugar Syrup", quantity: 20, unit: "ml", type: "mixer" },
+        { inventoryId: 24, itemName: "Egg White", quantity: 1, unit: "piece", type: "other" }
+      ],
+      preparationSteps: [
+        "Dry shake all ingredients without ice",
+        "Add ice and shake again vigorously",
+        "Strain into coupe glass",
+        "Garnish with lemon wheel and cherry"
+      ],
+      glassType: "Coupe",
+      garnish: "Lemon wheel, maraschino cherry",
+      difficulty: "medium",
+      preparationTime: 5
+    }
+  ];
 
   // Current day's drink sales data
   const drinkSales: DrinkSale[] = [
