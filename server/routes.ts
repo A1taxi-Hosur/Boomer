@@ -129,6 +129,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get table orders with items for billing
+  app.get("/api/tables/:id/orders", async (req, res) => {
+    try {
+      const tableId = Number(req.params.id);
+      const orders = await storage.getOrdersByTable(tableId);
+      
+      // Get order items with menu item details for each order
+      const ordersWithItems = await Promise.all(
+        orders.map(async (order) => {
+          const items = await storage.getOrderItems(order.id);
+          const itemsWithMenuItems = await Promise.all(
+            items.map(async (item) => {
+              const menuItem = await storage.getMenuItem(item.menuItemId!);
+              return { ...item, menuItem };
+            })
+          );
+          return { ...order, items: itemsWithMenuItems };
+        })
+      );
+      
+      res.json(ordersWithItems);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get table orders" });
+    }
+  });
+
   // Orders
   app.get("/api/orders", async (req, res) => {
     try {
@@ -283,6 +309,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ message: "Promotion deleted successfully" });
     } catch (error) {
       res.status(500).json({ message: "Failed to delete promotion" });
+    }
+  });
+
+  // Billing
+  app.post("/api/billing/process", async (req, res) => {
+    try {
+      const billData = req.body;
+      
+      // Mark all orders as completed/paid
+      for (const order of billData.orders) {
+        await storage.updateOrderStatus(order.id, 'delivered');
+      }
+      
+      // Update table status to available after payment
+      await storage.updateTableStatus(billData.tableId, 'available');
+      
+      // Create a bill record (you could extend this to store bill details)
+      const billRecord = {
+        id: Date.now(), // Simple ID generation
+        tableId: billData.tableId,
+        subtotal: billData.subtotal,
+        tax: billData.tax,
+        discount: billData.discount,
+        total: billData.total,
+        paymentMethod: billData.paymentMethod,
+        customerName: billData.customerName,
+        customerPhone: billData.customerPhone,
+        notes: billData.notes,
+        processedAt: new Date().toISOString(),
+      };
+      
+      res.json({ success: true, bill: billRecord });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to process bill" });
     }
   });
 

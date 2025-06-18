@@ -140,7 +140,7 @@ export default function Tables() {
 
     const subtotal = tableOrders.reduce((total, order) => 
       total + order.items.reduce((orderTotal, item) => 
-        orderTotal + (item.quantity * parseFloat(item.price)), 0), 0);
+        orderTotal + (item.quantity * parseFloat(item.unitPrice)), 0), 0);
     
     const tax = subtotal * 0.18; // 18% tax
     const discount = discountAmount;
@@ -205,7 +205,7 @@ export default function Tables() {
             order.items.map(item => 
               `<div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
                 <span>${item.menuItem.name} x ${item.quantity}</span>
-                <span>₹${(item.quantity * parseFloat(item.price)).toFixed(2)}</span>
+                <span>₹${(item.quantity * parseFloat(item.unitPrice)).toFixed(2)}</span>
               </div>`
             ).join('')
           ).join('')}
@@ -466,6 +466,255 @@ export default function Tables() {
             </Card>
           ))}
         </div>
+
+        {/* Billing Modal */}
+        <Dialog open={isBillingModalOpen} onOpenChange={setIsBillingModalOpen}>
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <Receipt className="h-5 w-5" />
+                Generate Bill - Table {selectedBillingTable?.number}
+              </DialogTitle>
+            </DialogHeader>
+            
+            <Tabs defaultValue="order-details" className="w-full">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="order-details">Order Details</TabsTrigger>
+                <TabsTrigger value="billing">Billing & Payment</TabsTrigger>
+                <TabsTrigger value="receipt">Receipt Preview</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="order-details" className="space-y-4">
+                <div className="max-h-96 overflow-y-auto">
+                  {tableOrders.length > 0 ? (
+                    <div className="space-y-4">
+                      {tableOrders.map((order) => (
+                        <Card key={order.id}>
+                          <CardHeader className="pb-3">
+                            <div className="flex justify-between items-center">
+                              <CardTitle className="text-lg">Order #{order.orderNumber}</CardTitle>
+                              <Badge className={`${order.status === 'delivered' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
+                                {order.status}
+                              </Badge>
+                            </div>
+                            <p className="text-sm text-gray-500">
+                              {order.createdAt ? new Date(order.createdAt).toLocaleString() : 'No date'}
+                            </p>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-2">
+                              {order.items.map((item) => (
+                                <div key={item.id} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-0">
+                                  <div>
+                                    <span className="font-medium">{item.menuItem.name}</span>
+                                    <span className="text-gray-500 ml-2">x {item.quantity}</span>
+                                    {item.notes && (
+                                      <div className="text-xs text-gray-400 mt-1">Note: {item.notes}</div>
+                                    )}
+                                  </div>
+                                  <span className="font-semibold">₹{(item.quantity * parseFloat(item.unitPrice)).toFixed(2)}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  ) : (
+                    <Alert>
+                      <AlertCircle className="h-4 w-4" />
+                      <AlertDescription>
+                        No orders found for this table. Please ensure orders have been placed before generating a bill.
+                      </AlertDescription>
+                    </Alert>
+                  )}
+                </div>
+              </TabsContent>
+
+              <TabsContent value="billing" className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Bill Calculation */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-semibold flex items-center gap-2">
+                      <Calculator className="h-5 w-5" />
+                      Bill Calculation
+                    </h3>
+                    {calculateBill() && (
+                      <Card>
+                        <CardContent className="p-4 space-y-3">
+                          <div className="flex justify-between">
+                            <span>Subtotal:</span>
+                            <span>₹{calculateBill()!.subtotal.toFixed(2)}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Tax (18%):</span>
+                            <span>₹{calculateBill()!.tax.toFixed(2)}</span>
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="discount">Discount Amount</Label>
+                            <Input
+                              id="discount"
+                              type="number"
+                              placeholder="0.00"
+                              value={discountAmount}
+                              onChange={(e) => setDiscountAmount(parseFloat(e.target.value) || 0)}
+                            />
+                          </div>
+                          <Separator />
+                          <div className="flex justify-between text-lg font-bold">
+                            <span>Total:</span>
+                            <span>₹{calculateBill()!.total.toFixed(2)}</span>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    )}
+                  </div>
+
+                  {/* Payment & Customer Details */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-semibold flex items-center gap-2">
+                      <CreditCard className="h-5 w-5" />
+                      Payment & Details
+                    </h3>
+                    <div className="space-y-4">
+                      <div>
+                        <Label>Payment Method</Label>
+                        <Select value={paymentMethod} onValueChange={(value: any) => setPaymentMethod(value)}>
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="cash">Cash</SelectItem>
+                            <SelectItem value="card">Card</SelectItem>
+                            <SelectItem value="upi">UPI</SelectItem>
+                            <SelectItem value="split">Split Payment</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="customer-name">Customer Name (Optional)</Label>
+                          <Input
+                            id="customer-name"
+                            placeholder="Enter customer name"
+                            value={customerDetails.name}
+                            onChange={(e) => setCustomerDetails({ ...customerDetails, name: e.target.value })}
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="customer-phone">Phone Number (Optional)</Label>
+                          <Input
+                            id="customer-phone"
+                            placeholder="Enter phone number"
+                            value={customerDetails.phone}
+                            onChange={(e) => setCustomerDetails({ ...customerDetails, phone: e.target.value })}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <Label htmlFor="bill-notes">Bill Notes (Optional)</Label>
+                        <Textarea
+                          id="bill-notes"
+                          placeholder="Add any special notes..."
+                          value={billNotes}
+                          onChange={(e) => setBillNotes(e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="receipt" className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <h3 className="text-lg font-semibold">Receipt Preview</h3>
+                  <Button variant="outline" onClick={handlePrintBill}>
+                    <Printer className="h-4 w-4 mr-2" />
+                    Print Receipt
+                  </Button>
+                </div>
+                
+                {calculateBill() && (
+                  <Card className="max-w-md mx-auto">
+                    <CardContent className="p-6 font-mono text-sm">
+                      <div className="text-center border-b-2 border-black pb-4 mb-4">
+                        <h2 className="text-xl font-bold">Boomer's Club</h2>
+                        <p>Restaurant & Bar</p>
+                      </div>
+                      
+                      <div className="mb-4">
+                        <p><strong>Table:</strong> {selectedBillingTable?.number}</p>
+                        <p><strong>Date:</strong> {new Date().toLocaleDateString()}</p>
+                        <p><strong>Time:</strong> {new Date().toLocaleTimeString()}</p>
+                        {customerDetails.name && <p><strong>Customer:</strong> {customerDetails.name}</p>}
+                        {customerDetails.phone && <p><strong>Phone:</strong> {customerDetails.phone}</p>}
+                      </div>
+                      
+                      <div className="border-b border-black mb-4"></div>
+                      
+                      <div className="mb-4">
+                        {calculateBill()!.orders.map(order =>
+                          order.items.map(item => (
+                            <div key={item.id} className="flex justify-between mb-2">
+                              <span>{item.menuItem.name} x {item.quantity}</span>
+                              <span>₹{(item.quantity * parseFloat(item.unitPrice)).toFixed(2)}</span>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                      
+                      <div className="border-b border-black mb-4"></div>
+                      
+                      <div className="mb-4">
+                        <div className="flex justify-between">
+                          <span>Subtotal:</span>
+                          <span>₹{calculateBill()!.subtotal.toFixed(2)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Tax (18%):</span>
+                          <span>₹{calculateBill()!.tax.toFixed(2)}</span>
+                        </div>
+                        {discountAmount > 0 && (
+                          <div className="flex justify-between">
+                            <span>Discount:</span>
+                            <span>-₹{discountAmount.toFixed(2)}</span>
+                          </div>
+                        )}
+                        <div className="flex justify-between font-bold border-t border-black pt-2">
+                          <span>Total:</span>
+                          <span>₹{calculateBill()!.total.toFixed(2)}</span>
+                        </div>
+                      </div>
+                      
+                      <div className="text-center mt-6">
+                        <p>Payment Method: {paymentMethod.toUpperCase()}</p>
+                        <p>Thank you for dining with us!</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+              </TabsContent>
+            </Tabs>
+
+            <div className="flex justify-end gap-2 pt-4 border-t">
+              <Button variant="outline" onClick={() => setIsBillingModalOpen(false)}>
+                Cancel
+              </Button>
+              <Button onClick={handleProcessBill} disabled={processBillMutation.isPending || !calculateBill()}>
+                {processBillMutation.isPending ? (
+                  <>Processing...</>
+                ) : (
+                  <>
+                    <CheckCircle className="h-4 w-4 mr-2" />
+                    Process Payment
+                  </>
+                )}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
 
         <OrderModal
           isOpen={isOrderModalOpen}
