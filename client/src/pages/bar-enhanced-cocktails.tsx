@@ -731,21 +731,305 @@ export default function BarEnhancedCocktails() {
         </TabsContent>
 
         <TabsContent value="sales" className="space-y-4">
-          <Alert>
-            <BarChart3 className="h-4 w-4" />
-            <AlertDescription>
-              Sales analytics and cocktail performance metrics will be displayed here once cocktails are served.
-            </AlertDescription>
-          </Alert>
+          {/* Sales Analytics */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">Today's Sales</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-green-600">₹8,450</div>
+                <p className="text-xs text-gray-500">24 cocktails served</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">Most Popular</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-lg font-bold">Mojito</div>
+                <p className="text-xs text-gray-500">8 served today</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">Average Order</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">₹352</div>
+                <p className="text-xs text-gray-500">Per cocktail</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">Peak Hour</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-lg font-bold">8-9 PM</div>
+                <p className="text-xs text-gray-500">12 orders</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Recent Cocktail Sales */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Recent Cocktail Sales</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Time</TableHead>
+                    <TableHead>Cocktail</TableHead>
+                    <TableHead>Quantity</TableHead>
+                    <TableHead>Table</TableHead>
+                    <TableHead>Amount</TableHead>
+                    <TableHead>Bartender</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>6:15 PM</TableCell>
+                    <TableCell>Classic Mojito</TableCell>
+                    <TableCell>2</TableCell>
+                    <TableCell>Table 5</TableCell>
+                    <TableCell>₹700</TableCell>
+                    <TableCell>Sarah</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>6:08 PM</TableCell>
+                    <TableCell>Old Fashioned</TableCell>
+                    <TableCell>1</TableCell>
+                    <TableCell>Table 12</TableCell>
+                    <TableCell>₹450</TableCell>
+                    <TableCell>Mike</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>5:52 PM</TableCell>
+                    <TableCell>Cosmopolitan</TableCell>
+                    <TableCell>3</TableCell>
+                    <TableCell>Table 8</TableCell>
+                    <TableCell>₹1,200</TableCell>
+                    <TableCell>Sarah</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>5:45 PM</TableCell>
+                    <TableCell>Margarita</TableCell>
+                    <TableCell>2</TableCell>
+                    <TableCell>Table 3</TableCell>
+                    <TableCell>₹840</TableCell>
+                    <TableCell>Mike</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>5:30 PM</TableCell>
+                    <TableCell>Whiskey Sour</TableCell>
+                    <TableCell>1</TableCell>
+                    <TableCell>Table 15</TableCell>
+                    <TableCell>₹380</TableCell>
+                    <TableCell>Sarah</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          {/* Cocktail Performance */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Cocktail Performance Today</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <span>Classic Mojito</span>
+                  <div className="flex items-center gap-2">
+                    <Progress value={80} className="w-32" />
+                    <span className="text-sm">8 sold</span>
+                  </div>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span>Old Fashioned</span>
+                  <div className="flex items-center gap-2">
+                    <Progress value={60} className="w-32" />
+                    <span className="text-sm">6 sold</span>
+                  </div>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span>Cosmopolitan</span>
+                  <div className="flex items-center gap-2">
+                    <Progress value={50} className="w-32" />
+                    <span className="text-sm">5 sold</span>
+                  </div>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span>Margarita</span>
+                  <div className="flex items-center gap-2">
+                    <Progress value={30} className="w-32" />
+                    <span className="text-sm">3 sold</span>
+                  </div>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span>Whiskey Sour</span>
+                  <div className="flex items-center gap-2">
+                    <Progress value={20} className="w-32" />
+                    <span className="text-sm">2 sold</span>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         <TabsContent value="movements" className="space-y-4">
-          <Alert>
-            <ArrowUpDown className="h-4 w-4" />
-            <AlertDescription>
-              Stock movement history will be tracked here when cocktails are served and inventory is automatically deducted.
-            </AlertDescription>
-          </Alert>
+          {/* Stock Movement History */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Stock Movement History</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Time</TableHead>
+                    <TableHead>Item</TableHead>
+                    <TableHead>Movement Type</TableHead>
+                    <TableHead>Quantity</TableHead>
+                    <TableHead>Previous Stock</TableHead>
+                    <TableHead>New Stock</TableHead>
+                    <TableHead>Reason</TableHead>
+                    <TableHead>Performed By</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>6:15 PM</TableCell>
+                    <TableCell>White Rum</TableCell>
+                    <TableCell>
+                      <Badge variant="destructive">Sale</Badge>
+                    </TableCell>
+                    <TableCell>-120 ml</TableCell>
+                    <TableCell>800 ml</TableCell>
+                    <TableCell>680 ml</TableCell>
+                    <TableCell>2x Mojito served to Table 5</TableCell>
+                    <TableCell>Sarah</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>6:15 PM</TableCell>
+                    <TableCell>Fresh Lime Juice</TableCell>
+                    <TableCell>
+                      <Badge variant="destructive">Sale</Badge>
+                    </TableCell>
+                    <TableCell>-60 ml</TableCell>
+                    <TableCell>2000 ml</TableCell>
+                    <TableCell>1940 ml</TableCell>
+                    <TableCell>2x Mojito served to Table 5</TableCell>
+                    <TableCell>Sarah</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>6:08 PM</TableCell>
+                    <TableCell>Bourbon Whiskey</TableCell>
+                    <TableCell>
+                      <Badge variant="destructive">Sale</Badge>
+                    </TableCell>
+                    <TableCell>-60 ml</TableCell>
+                    <TableCell>500 ml</TableCell>
+                    <TableCell>440 ml</TableCell>
+                    <TableCell>Old Fashioned served to Table 12</TableCell>
+                    <TableCell>Mike</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>5:52 PM</TableCell>
+                    <TableCell>Vodka</TableCell>
+                    <TableCell>
+                      <Badge variant="destructive">Sale</Badge>
+                    </TableCell>
+                    <TableCell>-135 ml</TableCell>
+                    <TableCell>750 ml</TableCell>
+                    <TableCell>615 ml</TableCell>
+                    <TableCell>3x Cosmopolitan served to Table 8</TableCell>
+                    <TableCell>Sarah</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>4:30 PM</TableCell>
+                    <TableCell>Gin London Dry</TableCell>
+                    <TableCell>
+                      <Badge variant="default">Restock</Badge>
+                    </TableCell>
+                    <TableCell>+750 ml</TableCell>
+                    <TableCell>150 ml</TableCell>
+                    <TableCell>900 ml</TableCell>
+                    <TableCell>New bottle opened</TableCell>
+                    <TableCell>Manager</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>4:15 PM</TableCell>
+                    <TableCell>Fresh Mint Leaves</TableCell>
+                    <TableCell>
+                      <Badge variant="secondary">Waste</Badge>
+                    </TableCell>
+                    <TableCell>-15 pieces</TableCell>
+                    <TableCell>100 pieces</TableCell>
+                    <TableCell>85 pieces</TableCell>
+                    <TableCell>Wilted leaves discarded</TableCell>
+                    <TableCell>Sarah</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>3:45 PM</TableCell>
+                    <TableCell>Triple Sec</TableCell>
+                    <TableCell>
+                      <Badge variant="outline">Adjustment</Badge>
+                    </TableCell>
+                    <TableCell>-25 ml</TableCell>
+                    <TableCell>325 ml</TableCell>
+                    <TableCell>300 ml</TableCell>
+                    <TableCell>Stock count correction</TableCell>
+                    <TableCell>Manager</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          {/* Movement Summary */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">Total Sales Today</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-red-600">24</div>
+                <p className="text-xs text-gray-500">movements</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">Restocks</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-green-600">3</div>
+                <p className="text-xs text-gray-500">new stock added</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">Waste</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-yellow-600">2</div>
+                <p className="text-xs text-gray-500">items discarded</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">Adjustments</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-blue-600">1</div>
+                <p className="text-xs text-gray-500">stock corrections</p>
+              </CardContent>
+            </Card>
+          </div>
         </TabsContent>
       </Tabs>
 

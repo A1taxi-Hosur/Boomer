@@ -22,6 +22,7 @@ import {
   Bell,
   CreditCard,
   Smartphone,
+  Activity,
 } from "lucide-react";
 
 const navigation = [

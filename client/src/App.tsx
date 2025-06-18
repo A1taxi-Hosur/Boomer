@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/dashboard";
 import Orders from "@/pages/orders";
 import KOTSimple from "@/pages/kot-simple";
+import KitchenPerformance from "@/pages/kitchen-performance";
 import Menu from "@/pages/menu";
 import Tables from "@/pages/tables";
 import Inventory from "@/pages/inventory";
@@ -34,6 +35,7 @@ function Router() {
           <Route path="/" component={Dashboard} />
           <Route path="/orders" component={Orders} />
           <Route path="/kot" component={KOTSimple} />
+          <Route path="/kitchen-performance" component={KitchenPerformance} />
           <Route path="/menu" component={Menu} />
           <Route path="/tables" component={Tables} />
           <Route path="/reservations" component={Reservations} />
