@@ -370,6 +370,16 @@ export class DatabaseStorage implements IStorage {
     return newPromotion;
   }
 
+  async updatePromotion(id: number, promotion: Partial<InsertPromotion>): Promise<Promotion | undefined> {
+    const [updatedPromotion] = await db.update(promotions).set(promotion).where(eq(promotions.id, id)).returning();
+    return updatedPromotion || undefined;
+  }
+
+  async deletePromotion(id: number): Promise<boolean> {
+    const result = await db.delete(promotions).where(eq(promotions.id, id));
+    return result.count > 0;
+  }
+
   // Analytics
   async getDailySales(date?: Date): Promise<{ total: number; orders: number }> {
     const targetDate = date || new Date();

@@ -57,6 +57,8 @@ export interface IStorage {
   getPromotions(): Promise<Promotion[]>;
   getActivePromotions(): Promise<Promotion[]>;
   createPromotion(promotion: InsertPromotion): Promise<Promotion>;
+  updatePromotion(id: number, promotion: Partial<InsertPromotion>): Promise<Promotion | undefined>;
+  deletePromotion(id: number): Promise<boolean>;
 
   // Analytics
   getDailySales(date?: Date): Promise<{ total: number; orders: number }>;

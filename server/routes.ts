@@ -261,6 +261,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.patch("/api/promotions/:id", async (req, res) => {
+    try {
+      const updates = req.body;
+      const promotion = await storage.updatePromotion(Number(req.params.id), updates);
+      if (!promotion) {
+        return res.status(404).json({ message: "Promotion not found" });
+      }
+      res.json(promotion);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update promotion" });
+    }
+  });
+
+  app.delete("/api/promotions/:id", async (req, res) => {
+    try {
+      const success = await storage.deletePromotion(Number(req.params.id));
+      if (!success) {
+        return res.status(404).json({ message: "Promotion not found" });
+      }
+      res.json({ message: "Promotion deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete promotion" });
+    }
+  });
+
   // Analytics
   app.get("/api/analytics/daily-sales", async (req, res) => {
     try {

@@ -126,9 +126,13 @@ export default function OrderModal({ isOpen, onClose, tableId, onOrderCreated }:
       customerName: customerName || undefined,
       customerPhone: customerPhone || undefined,
       orderType,
+      subtotal: subtotal.toString(),
+      tax: tax.toString(),
+      total: total.toString(),
       items: cart.map((item) => ({
         menuItemId: item.id,
         quantity: item.quantity,
+        price: item.price,
         notes: item.notes,
       })),
       notes: notes || undefined,
