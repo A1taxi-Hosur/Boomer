@@ -246,7 +246,8 @@ export class DatabaseStorage implements IStorage {
         orderId: orderItems.orderId,
         menuItemId: orderItems.menuItemId,
         quantity: orderItems.quantity,
-        price: orderItems.price,
+        unitPrice: orderItems.unitPrice,
+        total: orderItems.total,
         notes: orderItems.notes,
         status: orderItems.status,
         menuItem: menuItems
