@@ -129,17 +129,25 @@ export class DatabaseStorage implements IStorage {
 
         const [insertedOrder] = await db.insert(orders).values({
           ...orderInfo,
-          totalAmount: totalAmount.toString(),
+          subtotal: totalAmount.toString(),
+          tax: "0",
+          total: totalAmount.toString(),
         }).returning();
 
-        const orderItemsData = items.map(item => ({
-          orderId: insertedOrder.id,
-          menuItemId: item.menuItemId!,
-          quantity: item.quantity,
-          price: allMenuItems.find(mi => mi.id === item.menuItemId)?.price || "0",
-          notes: item.notes,
-          status: "pending" as const
-        }));
+        const orderItemsData = items.map(item => {
+          const menuItem = allMenuItems.find(mi => mi.id === item.menuItemId);
+          const unitPrice = menuItem?.price || "0";
+          const itemTotal = (parseFloat(unitPrice) * item.quantity).toString();
+          return {
+            orderId: insertedOrder.id,
+            menuItemId: item.menuItemId!,
+            quantity: item.quantity,
+            unitPrice: unitPrice,
+            total: itemTotal,
+            notes: item.notes || null,
+            status: "pending" as const
+          };
+        });
 
         await db.insert(orderItems).values(orderItemsData);
       }

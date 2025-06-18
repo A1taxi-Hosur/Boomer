@@ -486,5 +486,4 @@ export class DatabaseStorage implements IStorage {
   }
 }
 
-import { DatabaseStorage as DbStorage } from "./storage-db";
-export const storage = new DbStorage();
+export const storage = new DatabaseStorage();
