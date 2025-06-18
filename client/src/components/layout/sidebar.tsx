@@ -32,6 +32,7 @@ const navigation = [
       { name: "Dashboard", href: "/", icon: LayoutDashboard },
       { name: "Orders", href: "/orders", icon: Receipt },
       { name: "KOT Kitchen", href: "/kot", icon: ChefHat },
+      { name: "Kitchen Performance", href: "/kitchen-performance", icon: Activity },
     ]
   },
   {

@@ -40,6 +40,7 @@ This is a comprehensive full-stack restaurant and bar management system built wi
 - **Dashboard**: Real-time statistics, recent orders, and quick actions
 - **Orders**: Order management with status tracking and kitchen operations
 - **KOT Kitchen**: Kitchen Order Ticket management for kitchen staff
+- **Kitchen Performance**: Real-time kitchen operations dashboard with staff performance tracking
 - **Menu**: Menu item and category management
 - **Tables**: Table status and capacity management
 - **Reservations**: Guest booking and table reservation system
@@ -148,6 +149,14 @@ Changelog:
   * Customer feedback collection system with ratings and comments
   * Bill generation and payment completion workflow
   * Order status management across kitchen and bar departments
+- June 18, 2025. Implemented Real-Time Kitchen Performance Dashboard:
+  * Live kitchen operations monitoring with order timing and status tracking
+  * Staff performance metrics including efficiency ratings and completion times
+  * Kitchen temperature and equipment status monitoring
+  * Order analytics with peak hours and performance trends
+  * Chef leaderboard and individual performance tracking
+  * Quality metrics including order accuracy and customer satisfaction
+  * Added sample data for bar sales analytics and stock movements
 ```
 
 ## User Preferences
