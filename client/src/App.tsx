@@ -13,6 +13,11 @@ import Inventory from "@/pages/inventory";
 import Reports from "@/pages/reports";
 import Promotions from "@/pages/promotions";
 import Settings from "@/pages/settings";
+import BarManagement from "@/pages/bar";
+import StaffManagement from "@/pages/staff";
+import Reservations from "@/pages/reservations";
+import Suppliers from "@/pages/suppliers";
+import LoyaltyProgram from "@/pages/loyalty";
 import Sidebar from "@/components/layout/sidebar";
 
 function Router() {
@@ -26,9 +31,14 @@ function Router() {
           <Route path="/kot" component={KOTSimple} />
           <Route path="/menu" component={Menu} />
           <Route path="/tables" component={Tables} />
+          <Route path="/reservations" component={Reservations} />
+          <Route path="/bar" component={BarManagement} />
           <Route path="/inventory" component={Inventory} />
+          <Route path="/staff" component={StaffManagement} />
+          <Route path="/suppliers" component={Suppliers} />
           <Route path="/reports" component={Reports} />
           <Route path="/promotions" component={Promotions} />
+          <Route path="/loyalty" component={LoyaltyProgram} />
           <Route path="/settings" component={Settings} />
           <Route component={NotFound} />
         </Switch>

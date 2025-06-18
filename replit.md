@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a comprehensive full-stack restaurant management system built with a modern web architecture. The application provides functionality for managing orders, menus, tables, inventory, and reporting for restaurant operations. It features a React-based frontend with shadcn/ui components and an Express.js backend with PostgreSQL database integration using Drizzle ORM.
+This is a comprehensive full-stack restaurant and bar management system built with a modern web architecture. The application provides extensive functionality for managing all aspects of restaurant operations including orders, menus, tables, bar inventory, staff management, reservations, suppliers, loyalty programs, and comprehensive reporting. It features a React-based frontend with shadcn/ui components and an Express.js backend with PostgreSQL database integration using Drizzle ORM.
 
 ## System Architecture
 
@@ -39,10 +39,18 @@ This is a comprehensive full-stack restaurant management system built with a mod
 ### Pages and Features
 - **Dashboard**: Real-time statistics, recent orders, and quick actions
 - **Orders**: Order management with status tracking and kitchen operations
+- **KOT Kitchen**: Kitchen Order Ticket management for kitchen staff
 - **Menu**: Menu item and category management
-- **Tables**: Table status and reservation management
-- **Inventory**: Stock tracking and low-stock alerts
+- **Tables**: Table status and capacity management
+- **Reservations**: Guest booking and table reservation system
+- **Bar Management**: Bar inventory, drinks, and stock level management
+- **Inventory**: General stock tracking and low-stock alerts
+- **Staff Management**: Employee management, roles, schedules, and permissions
+- **Suppliers**: Vendor management, orders, and supplier relationships
 - **Reports**: Analytics and business intelligence
+- **Promotions**: Discount and promotion management system
+- **Loyalty Program**: Customer loyalty, rewards, and membership tiers
+- **Settings**: System configuration and restaurant settings
 
 ### UI Components
 - Comprehensive component library using shadcn/ui
