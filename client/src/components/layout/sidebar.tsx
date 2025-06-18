@@ -11,18 +11,61 @@ import {
   Settings,
   User,
   ChefHat,
+  Users,
+  Calendar,
+  Clock,
+  DollarSign,
+  Wine,
+  ShoppingCart,
+  Truck,
+  MessageSquare,
+  Bell,
+  CreditCard,
 } from "lucide-react";
 
 const navigation = [
-  { name: "Dashboard", href: "/", icon: LayoutDashboard },
-  { name: "Orders", href: "/orders", icon: Receipt },
-  { name: "KOT Kitchen", href: "/kot", icon: ChefHat },
-  { name: "Menu", href: "/menu", icon: UtensilsCrossed },
-  { name: "Tables", href: "/tables", icon: Armchair },
-  { name: "Inventory", href: "/inventory", icon: Package },
-  { name: "Reports", href: "/reports", icon: BarChart3 },
-  { name: "Promotions", href: "/promotions", icon: Megaphone },
-  { name: "Settings", href: "/settings", icon: Settings },
+  { 
+    name: "Main",
+    items: [
+      { name: "Dashboard", href: "/", icon: LayoutDashboard },
+      { name: "Orders", href: "/orders", icon: Receipt },
+      { name: "KOT Kitchen", href: "/kot", icon: ChefHat },
+    ]
+  },
+  {
+    name: "Restaurant",
+    items: [
+      { name: "Menu", href: "/menu", icon: UtensilsCrossed },
+      { name: "Tables", href: "/tables", icon: Armchair },
+      { name: "Reservations", href: "/reservations", icon: Calendar },
+      { name: "Bar Management", href: "/bar", icon: Wine },
+    ]
+  },
+  {
+    name: "Operations",
+    items: [
+      { name: "Inventory", href: "/inventory", icon: Package },
+      { name: "Staff", href: "/staff", icon: Users },
+      { name: "Suppliers", href: "/suppliers", icon: Truck },
+      { name: "Shifts", href: "/shifts", icon: Clock },
+    ]
+  },
+  {
+    name: "Business",
+    items: [
+      { name: "Reports", href: "/reports", icon: BarChart3 },
+      { name: "Promotions", href: "/promotions", icon: Megaphone },
+      { name: "Loyalty", href: "/loyalty", icon: CreditCard },
+      { name: "Feedback", href: "/feedback", icon: MessageSquare },
+    ]
+  },
+  {
+    name: "System",
+    items: [
+      { name: "Settings", href: "/settings", icon: Settings },
+      { name: "Notifications", href: "/notifications", icon: Bell },
+    ]
+  }
 ];
 
 export default function Sidebar() {
@@ -33,31 +76,40 @@ export default function Sidebar() {
       {/* Header */}
       <div className="p-6 bg-primary text-white">
         <h1 className="text-xl font-bold">Boomer's Club</h1>
-        <p className="text-blue-100 text-sm">Restaurant POS System</p>
+        <p className="text-blue-100 text-sm">Restaurant & Bar Management</p>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 p-4 space-y-2">
-        {navigation.map((item) => {
-          const isActive = location === item.href;
-          const Icon = item.icon;
+      <nav className="flex-1 p-4 space-y-6 overflow-y-auto">
+        {navigation.map((section) => (
+          <div key={section.name}>
+            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-2">
+              {section.name}
+            </h3>
+            <div className="space-y-1">
+              {section.items.map((item) => {
+                const isActive = location === item.href;
+                const Icon = item.icon;
 
-          return (
-            <Link key={item.name} href={item.href}>
-              <a
-                className={cn(
-                  "flex items-center space-x-3 px-4 py-3 rounded-lg font-medium transition-colors",
-                  isActive
-                    ? "bg-blue-50 text-primary"
-                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                )}
-              >
-                <Icon className="h-5 w-5" />
-                <span>{item.name}</span>
-              </a>
-            </Link>
-          );
-        })}
+                return (
+                  <Link key={item.name} href={item.href}>
+                    <a
+                      className={cn(
+                        "flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium transition-all duration-200 group",
+                        isActive
+                          ? "bg-primary text-white shadow-md"
+                          : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                      )}
+                    >
+                      <Icon className={cn("h-5 w-5", isActive ? "text-white" : "text-gray-500 group-hover:text-gray-700")} />
+                      <span className="text-sm">{item.name}</span>
+                    </a>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
 
       {/* User Info */}
