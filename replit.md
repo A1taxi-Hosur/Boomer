@@ -114,6 +114,16 @@ This is a comprehensive full-stack restaurant and bar management system built wi
 ```
 Changelog:
 - June 18, 2025. Initial setup
+- June 18, 2025. Enhanced UI and added comprehensive restaurant/bar management features:
+  * Improved sidebar with categorized navigation
+  * Bar Management: drinks inventory, stock tracking
+  * Staff Management: employee roles, schedules, permissions
+  * Reservations: table booking and guest management
+  * Suppliers: vendor management and ordering
+  * Loyalty Program: customer rewards and membership tiers
+  * Shift Management: staff scheduling and assignments
+  * Feedback Management: customer reviews and response system
+  * Enhanced UI with better visual hierarchy and user experience
 ```
 
 ## User Preferences

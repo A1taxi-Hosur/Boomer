@@ -18,6 +18,8 @@ import StaffManagement from "@/pages/staff";
 import Reservations from "@/pages/reservations";
 import Suppliers from "@/pages/suppliers";
 import LoyaltyProgram from "@/pages/loyalty";
+import ShiftsManagement from "@/pages/shifts";
+import FeedbackManagement from "@/pages/feedback";
 import Sidebar from "@/components/layout/sidebar";
 
 function Router() {
@@ -36,9 +38,11 @@ function Router() {
           <Route path="/inventory" component={Inventory} />
           <Route path="/staff" component={StaffManagement} />
           <Route path="/suppliers" component={Suppliers} />
+          <Route path="/shifts" component={ShiftsManagement} />
           <Route path="/reports" component={Reports} />
           <Route path="/promotions" component={Promotions} />
           <Route path="/loyalty" component={LoyaltyProgram} />
+          <Route path="/feedback" component={FeedbackManagement} />
           <Route path="/settings" component={Settings} />
           <Route component={NotFound} />
         </Switch>
