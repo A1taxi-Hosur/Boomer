@@ -39,6 +39,7 @@ const navigation = [
       { name: "Menu", href: "/menu", icon: UtensilsCrossed },
       { name: "Tables", href: "/tables", icon: Armchair },
       { name: "Reservations", href: "/reservations", icon: Calendar },
+      { name: "Restaurant Management", href: "/restaurant", icon: ChefHat },
       { name: "Bar Management", href: "/bar", icon: Wine },
       { name: "Delivery Integration", href: "/delivery", icon: Smartphone },
     ]
