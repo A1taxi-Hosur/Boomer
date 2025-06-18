@@ -10,6 +10,8 @@ import {
   type Promotion, type InsertPromotion,
   type CreateOrderWithItems
 } from "@shared/schema";
+import { db } from "./db";
+import { eq, and, gte, lt } from "drizzle-orm";
 
 export interface IStorage {
   // Users
@@ -64,7 +66,7 @@ export interface IStorage {
   getTableOccupancy(): Promise<{ occupied: number; total: number }>;
 }
 
-export class MemStorage implements IStorage {
+export class DatabaseStorage implements IStorage {
   private users: Map<number, User> = new Map();
   private menuCategories: Map<number, MenuCategory> = new Map();
   private menuItems: Map<number, MenuItem> = new Map();
@@ -484,4 +486,5 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+import { DatabaseStorage as DbStorage } from "./storage-db";
+export const storage = new DbStorage();
