@@ -257,7 +257,8 @@ export default function RestaurantManagementEnhanced() {
   const allMenuItems = [...foodItems, ...barItems, ...barInventoryItems];
 
   return (
-    <div className="p-4 max-w-7xl mx-auto space-y-6">
+    <div className="flex-1 overflow-y-auto">
+      <div className="p-4 max-w-7xl mx-auto space-y-6">
       {/* Enhanced Header */}
       <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl p-6 shadow-lg">
         <div className="flex justify-between items-center">
@@ -745,6 +746,7 @@ export default function RestaurantManagementEnhanced() {
           </div>
         </DialogContent>
       </Dialog>
+      </div>
     </div>
   );
 }
