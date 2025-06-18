@@ -638,7 +638,7 @@ export default function BarEnhancedCocktails() {
               <CardContent>
                 <div className="text-2xl font-bold text-yellow-600">
                   {inventory.filter(item => 
-                    parseFloat(item.currentStock) <= parseFloat(item.minimumStock || "0")
+                    parseFloat(item.currentStock) <= parseFloat(item.minStock || "0")
                   ).length}
                 </div>
               </CardContent>
@@ -660,7 +660,7 @@ export default function BarEnhancedCocktails() {
               <CardContent>
                 <div className="text-2xl font-bold text-green-600">
                   ₹{inventory.reduce((total, item) => 
-                    total + (parseFloat(item.currentStock) * parseFloat(item.costPerUnit || "0")), 0
+                    total + (parseFloat(item.currentStock) * parseFloat(item.cost || "0")), 0
                   ).toFixed(0)}
                 </div>
               </CardContent>
