@@ -86,6 +86,7 @@ export class MemStorage implements IStorage {
 
   constructor() {
     this.initializeData();
+    setTimeout(() => this.createSampleOrders(), 100);
   }
 
   private initializeData() {
@@ -142,6 +143,52 @@ export class MemStorage implements IStorage {
       this.inventory.set(item.id, item);
       this.currentInventoryId = Math.max(this.currentInventoryId, item.id + 1);
     });
+  }
+
+  private async createSampleOrders() {
+    // Create sample orders for KOT demonstration
+    const sampleOrders = [
+      {
+        tableId: 3,
+        customerName: "John Doe",
+        orderType: "dine_in" as const,
+        items: [
+          { menuItemId: 1, quantity: 2, notes: "Medium spicy" },
+          { menuItemId: 3, quantity: 3 },
+          { menuItemId: 4, quantity: 1 }
+        ],
+        notes: "Customer has nut allergy"
+      },
+      {
+        tableId: 7,
+        customerName: "Sarah Smith",
+        orderType: "dine_in" as const,
+        items: [
+          { menuItemId: 2, quantity: 1 },
+          { menuItemId: 5, quantity: 1, notes: "Less coconut" },
+          { menuItemId: 7, quantity: 2 }
+        ]
+      },
+      {
+        customerName: "Mike Johnson",
+        orderType: "takeaway" as const,
+        items: [
+          { menuItemId: 6, quantity: 2 },
+          { menuItemId: 8, quantity: 1 }
+        ]
+      }
+    ];
+
+    for (const orderData of sampleOrders) {
+      await this.createOrderWithItems(orderData);
+    }
+
+    // Set one order to preparing status
+    const orders = Array.from(this.orders.values());
+    if (orders.length > 0) {
+      orders[1].status = "preparing";
+      orders[1].updatedAt = new Date();
+    }
   }
 
   // Users

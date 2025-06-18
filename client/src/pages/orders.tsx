@@ -9,7 +9,9 @@ import { Eye, Printer, CheckCircle } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import OrderModal from "@/components/order/order-modal";
-import type { Order } from "@shared/schema";
+import KOTPrintModal from "@/components/kot/kot-print-modal";
+import type { Order, MenuItem } from "@shared/schema";
+import type { KOTData } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export default function Orders() {
