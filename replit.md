@@ -176,6 +176,12 @@ Changelog:
   * Dashboard layout improved - moved table status pane up and quick actions pane down
   * Order creation functionality fixed - resolved schema mismatch and API request handling
   * All three reported issues successfully resolved with working sample data display
+- June 19, 2025. Enhanced Restaurant Management and Menu features:
+  * Fixed Restaurant Management page View and Add Order buttons - now fully functional
+  * Added 4 new orders with 13 detailed order items to KOT Kitchen page for comprehensive demonstration
+  * Bar Menu now displays only alcohol items and cocktail ingredients, filtered from general inventory
+  * Restaurant Management buttons now properly open order modals and table details
+  * KOT Kitchen displays rich sample data with customer names, special notes, and item details
 ```
 
 ## User Preferences
