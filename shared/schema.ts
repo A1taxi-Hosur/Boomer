@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, timestamp, decimal, json } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, decimal, json, date, time } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -86,6 +86,21 @@ export const promotions = pgTable("promotions", {
   qrCode: text("qr_code"),
 });
 
+export const reservations = pgTable("reservations", {
+  id: serial("id").primaryKey(),
+  guestName: text("guest_name").notNull(),
+  guestPhone: text("guest_phone").notNull(),
+  guestEmail: text("guest_email"),
+  partySize: integer("party_size").notNull(),
+  reservationDate: text("reservation_date").notNull(),
+  reservationTime: text("reservation_time").notNull(),
+  tableId: integer("table_id").references(() => tables.id),
+  status: text("status").notNull().default("pending"), // pending, confirmed, seated, completed, cancelled, no-show
+  specialRequests: text("special_requests"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
@@ -124,6 +139,12 @@ export const insertPromotionSchema = createInsertSchema(promotions).omit({
   id: true,
 });
 
+export const insertReservationSchema = createInsertSchema(reservations).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 // Types
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -148,6 +169,9 @@ export type InsertInventory = z.infer<typeof insertInventorySchema>;
 
 export type Promotion = typeof promotions.$inferSelect;
 export type InsertPromotion = z.infer<typeof insertPromotionSchema>;
+
+export type Reservation = typeof reservations.$inferSelect;
+export type InsertReservation = z.infer<typeof insertReservationSchema>;
 
 // Additional schemas for API operations
 export const updateOrderStatusSchema = z.object({
