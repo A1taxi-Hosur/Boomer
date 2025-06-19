@@ -270,8 +270,33 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Orders
-  async getOrders(): Promise<Order[]> {
-    return await db.select().from(orders).orderBy(desc(orders.createdAt));
+  async getOrders(): Promise<(Order & { items: (OrderItem & { menuItem: MenuItem })[] })[]> {
+    const allOrders = await db.select().from(orders).orderBy(desc(orders.createdAt));
+    
+    // Get items for each order with menu item details
+    const ordersWithItems = await Promise.all(
+      allOrders.map(async (order) => {
+        const items = await db
+          .select({
+            id: orderItems.id,
+            orderId: orderItems.orderId,
+            menuItemId: orderItems.menuItemId,
+            quantity: orderItems.quantity,
+            unitPrice: orderItems.unitPrice,
+            total: orderItems.total,
+            notes: orderItems.notes,
+            status: orderItems.status,
+            menuItem: menuItems
+          })
+          .from(orderItems)
+          .leftJoin(menuItems, eq(orderItems.menuItemId, menuItems.id))
+          .where(eq(orderItems.orderId, order.id));
+
+        return { ...order, items } as Order & { items: (OrderItem & { menuItem: MenuItem })[] };
+      })
+    );
+
+    return ordersWithItems;
   }
 
   async getOrder(id: number): Promise<Order | undefined> {

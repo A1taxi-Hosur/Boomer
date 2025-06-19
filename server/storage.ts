@@ -34,7 +34,7 @@ export interface IStorage {
   updateTableStatus(id: number, status: string): Promise<Table | undefined>;
 
   // Orders
-  getOrders(): Promise<Order[]>;
+  getOrders(): Promise<(Order & { items: (OrderItem & { menuItem: MenuItem })[] })[]>;
   getOrder(id: number): Promise<Order | undefined>;
   getOrderWithItems(id: number): Promise<(Order & { items: (OrderItem & { menuItem: MenuItem })[] }) | undefined>;
   createOrderWithItems(orderData: CreateOrderWithItems): Promise<Order>;
