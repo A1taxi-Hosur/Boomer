@@ -42,6 +42,20 @@ export default function Menu() {
     queryKey: ["/api/inventory"],
   });
 
+  // Filter inventory to show only alcohol and cocktail-related items
+  const barInventory = inventory.filter(item => 
+    item.category === 'alcohol' || 
+    item.category === 'cocktail' || 
+    item.itemName?.toLowerCase().includes('whiskey') ||
+    item.itemName?.toLowerCase().includes('vodka') ||
+    item.itemName?.toLowerCase().includes('rum') ||
+    item.itemName?.toLowerCase().includes('gin') ||
+    item.itemName?.toLowerCase().includes('beer') ||
+    item.itemName?.toLowerCase().includes('wine') ||
+    item.itemName?.toLowerCase().includes('cocktail') ||
+    item.itemName?.toLowerCase().includes('mixer')
+  );
+
   const createMenuItemMutation = useMutation({
     mutationFn: async (itemData: InsertMenuItem) => {
       await apiRequest("POST", "/api/menu-items", itemData);
@@ -305,12 +319,12 @@ export default function Menu() {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {inventory.length === 0 ? (
+                  {barInventory.length === 0 ? (
                     <div className="col-span-full text-center text-gray-500 py-8">
-                      <p>No bar items found</p>
+                      <p>No alcoholic beverages or cocktail ingredients found</p>
                     </div>
                   ) : (
-                    inventory.map((item) => (
+                    barInventory.map((item) => (
                       <Card key={item.id} className="border border-gray-200">
                         <CardContent className="p-4">
                           <div className="flex justify-between items-start mb-2">

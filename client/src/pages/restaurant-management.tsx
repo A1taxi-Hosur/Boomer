@@ -91,6 +91,16 @@ export default function RestaurantManagement() {
     queryKey: ["/api/orders"],
   });
 
+  // Handler functions
+  const handleViewOrder = (table: TableWithOrders) => {
+    setSelectedTable(table);
+  };
+
+  const handleAddOrder = (table: TableWithOrders) => {
+    setSelectedTable(table);
+    setIsOrderModalOpen(true);
+  };
+
   // Combine tables with their orders and calculate totals
   const tablesWithOrders: TableWithOrders[] = tables.map(table => {
     const tableOrders = orders.filter(order => order.tableId === table.id);
@@ -373,7 +383,7 @@ export default function RestaurantManagement() {
                         <Button
                           size="sm"
                           variant="outline"
-                          onClick={() => setSelectedTable(table)}
+                          onClick={() => handleViewOrder(table)}
                           className="flex items-center gap-1"
                         >
                           <Eye className="h-3 w-3" />
@@ -448,18 +458,18 @@ export default function RestaurantManagement() {
                       <TableCell>Table {tables.find(t => t.id === order.tableId)?.number}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1">
-                          {order.type === 'dine_in' ? <Coffee className="h-4 w-4" /> : <Wine className="h-4 w-4" />}
-                          {order.type === 'dine_in' ? 'Kitchen' : 'Bar'}
+                          {order.orderType === 'dine_in' ? <Coffee className="h-4 w-4" /> : <Wine className="h-4 w-4" />}
+                          {order.orderType === 'dine_in' ? 'Kitchen' : 'Bar'}
                         </div>
                       </TableCell>
-                      <TableCell>{order.items?.length || 0} items</TableCell>
+                      <TableCell>0 items</TableCell>
                       <TableCell className="font-medium">₹{parseFloat(order.total).toFixed(0)}</TableCell>
                       <TableCell>
                         <Badge className={getOrderStatusColor(order.status)}>
                           {order.status}
                         </Badge>
                       </TableCell>
-                      <TableCell>{new Date(order.createdAt).toLocaleTimeString()}</TableCell>
+                      <TableCell>{order.createdAt ? new Date(order.createdAt).toLocaleTimeString() : 'N/A'}</TableCell>
                       <TableCell>
                         <Select
                           value={order.status}
