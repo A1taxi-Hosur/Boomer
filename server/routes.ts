@@ -367,6 +367,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Shifts endpoints
+  app.get("/api/shifts", async (req, res) => {
+    try {
+      const { data: shifts } = await pool.query(`
+        SELECT * FROM shifts 
+        ORDER BY shift_date ASC, start_time ASC
+      `);
+      res.json(shifts);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get shifts" });
+    }
+  });
+
+  app.get("/api/shifts/today", async (req, res) => {
+    try {
+      const { data: shifts } = await pool.query(`
+        SELECT * FROM shifts 
+        WHERE shift_date = CURRENT_DATE
+        ORDER BY start_time ASC
+      `);
+      res.json(shifts);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get today's shifts" });
+    }
+  });
+
+  app.get("/api/reservations", async (req, res) => {
+    try {
+      const { data: reservations } = await pool.query(`
+        SELECT * FROM reservations 
+        ORDER BY reservation_date ASC, reservation_time ASC
+      `);
+      res.json(reservations);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get reservations" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
