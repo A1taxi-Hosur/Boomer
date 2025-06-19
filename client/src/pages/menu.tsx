@@ -203,7 +203,7 @@ export default function Menu() {
                 <div className="flex items-center space-x-2">
                   <Switch
                     id="isAvailable"
-                    checked={itemForm.isAvailable}
+                    checked={Boolean(itemForm.isAvailable)}
                     onCheckedChange={(checked) => setItemForm({ ...itemForm, isAvailable: checked })}
                   />
                   <Label htmlFor="isAvailable">Available</Label>
@@ -280,7 +280,7 @@ export default function Menu() {
                             </div>
                             <div className="flex items-center space-x-2">
                               <Switch
-                                checked={item.isAvailable ?? true}
+                                checked={Boolean(item.isAvailable)}
                                 onCheckedChange={(checked) => toggleAvailability(item.id, checked)}
                                 disabled={updateMenuItemMutation.isPending}
                               />

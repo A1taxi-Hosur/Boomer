@@ -119,6 +119,42 @@ export class DatabaseStorage implements IStorage {
             { menuItemId: allMenuItems[5]?.id, quantity: 2 },
             { menuItemId: allMenuItems[7]?.id, quantity: 1 }
           ]
+        },
+        {
+          orderNumber: "ORD00004",
+          tableId: allTables[2]?.id,
+          customerName: "Emily Davis",
+          orderType: "dine_in" as const,
+          status: "pending" as const,
+          items: [
+            { menuItemId: allMenuItems[0]?.id, quantity: 3, notes: "Extra spicy" },
+            { menuItemId: allMenuItems[2]?.id, quantity: 1 },
+            { menuItemId: allMenuItems[3]?.id, quantity: 2, notes: "Medium rare" }
+          ]
+        },
+        {
+          orderNumber: "ORD00005",
+          tableId: allTables[4]?.id,
+          customerName: "David Wilson",
+          orderType: "dine_in" as const,
+          status: "preparing" as const,
+          items: [
+            { menuItemId: allMenuItems[1]?.id, quantity: 2 },
+            { menuItemId: allMenuItems[6]?.id, quantity: 1, notes: "No onions" },
+            { menuItemId: allMenuItems[4]?.id, quantity: 1 },
+            { menuItemId: allMenuItems[8]?.id, quantity: 2, notes: "Extra cheese" }
+          ]
+        },
+        {
+          orderNumber: "ORD00006",
+          customerName: "Lisa Chen",
+          orderType: "delivery" as const,
+          status: "pending" as const,
+          items: [
+            { menuItemId: allMenuItems[7]?.id, quantity: 1 },
+            { menuItemId: allMenuItems[5]?.id, quantity: 3, notes: "Less salt" },
+            { menuItemId: allMenuItems[9]?.id, quantity: 1 }
+          ]
         }
       ];
 
