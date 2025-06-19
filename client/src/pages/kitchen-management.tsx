@@ -842,11 +842,11 @@ export default function KitchenManagement() {
                         <SelectValue placeholder="Select inventory item" />
                       </SelectTrigger>
                       <SelectContent>
-                        {inventory.map((item: any) => (
+                        {Array.isArray(inventory) ? inventory.map((item: any) => (
                           <SelectItem key={item.id} value={item.id.toString()}>
                             {item.itemName} (Stock: {item.currentStock} {item.unit})
                           </SelectItem>
-                        ))}
+                        )) : []}
                       </SelectContent>
                     </Select>
                   </div>
