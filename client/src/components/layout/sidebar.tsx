@@ -24,6 +24,7 @@ import {
   Smartphone,
   Activity,
   Trophy,
+  Utensils,
 } from "lucide-react";
 
 const navigation = [
@@ -43,6 +44,7 @@ const navigation = [
       { name: "Tables", href: "/tables", icon: Armchair },
       { name: "Reservations", href: "/reservations", icon: Calendar },
       { name: "Restaurant Management", href: "/restaurant", icon: ChefHat },
+      { name: "Kitchen Management", href: "/kitchen-management", icon: Utensils },
       { name: "Bar Management", href: "/bar", icon: Wine },
       { name: "Delivery Integration", href: "/delivery", icon: Smartphone },
     ]
