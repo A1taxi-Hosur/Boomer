@@ -197,6 +197,7 @@ Changelog:
   * Added XP system with levels, streaks, and progress tracking
   * Integrated rewards system with recognition perks and exclusive benefits
   * Bar KOT features real-time order tracking, priority system, and completion percentages
+  * Reorganized sidebar navigation with dedicated "Performance" section positioned below Business tab for logical workflow
 ```
 
 ## User Preferences

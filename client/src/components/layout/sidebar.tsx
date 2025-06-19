@@ -34,8 +34,6 @@ const navigation = [
       { name: "Orders", href: "/orders", icon: Receipt },
       { name: "KOT Kitchen", href: "/kot", icon: ChefHat },
       { name: "Bar KOT", href: "/bar-kot", icon: Wine },
-      { name: "Kitchen Performance", href: "/kitchen-performance", icon: Activity },
-      { name: "Bartender Performance", href: "/bartender-performance", icon: Trophy },
     ]
   },
   {
@@ -65,6 +63,13 @@ const navigation = [
       { name: "Promotions", href: "/promotions", icon: Megaphone },
       { name: "Loyalty", href: "/loyalty", icon: CreditCard },
       { name: "Feedback", href: "/feedback", icon: MessageSquare },
+    ]
+  },
+  {
+    name: "Performance",
+    items: [
+      { name: "Kitchen Performance", href: "/kitchen-performance", icon: Activity },
+      { name: "Bartender Performance", href: "/bartender-performance", icon: Trophy },
     ]
   },
   {
