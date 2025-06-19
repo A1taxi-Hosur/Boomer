@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
 import { sql } from "drizzle-orm";
+import { reservations } from "@shared/schema";
 import {
   insertMenuCategorySchema,
   insertMenuItemSchema,
@@ -376,7 +377,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         SELECT * FROM shifts 
         ORDER BY shift_date ASC, start_time ASC
       `);
-      res.json(result);
+      res.json(result.rows);
     } catch (error) {
       res.status(500).json({ message: "Failed to get shifts" });
     }
@@ -389,7 +390,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         WHERE shift_date = CURRENT_DATE
         ORDER BY start_time ASC
       `);
-      res.json(result);
+      res.json(result.rows);
     } catch (error) {
       res.status(500).json({ message: "Failed to get today's shifts" });
     }
@@ -397,10 +398,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/reservations", async (req, res) => {
     try {
-      const result = await db.execute(sql`
-        SELECT * FROM reservations 
-        ORDER BY reservation_date ASC, reservation_time ASC
-      `);
+      const result = await db.select().from(reservations).orderBy(reservations.reservationDate, reservations.reservationTime);
       res.json(result);
     } catch (error) {
       res.status(500).json({ message: "Failed to get reservations" });
