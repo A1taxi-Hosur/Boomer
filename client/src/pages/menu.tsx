@@ -38,6 +38,10 @@ export default function Menu() {
     queryKey: ["/api/menu-items"],
   });
 
+  const { data: inventory = [] } = useQuery<any[]>({
+    queryKey: ["/api/inventory"],
+  });
+
   const createMenuItemMutation = useMutation({
     mutationFn: async (itemData: InsertMenuItem) => {
       await apiRequest("POST", "/api/menu-items", itemData);
@@ -218,73 +222,131 @@ export default function Menu() {
           </Dialog>
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Menu Items</CardTitle>
-            <Tabs value={selectedCategory} onValueChange={setSelectedCategory}>
-              <TabsList>
-                <TabsTrigger value="all">All Items</TabsTrigger>
-                {categories.map((category) => (
-                  <TabsTrigger key={category.id} value={category.id.toString()}>
-                    {category.name}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredItems.length === 0 ? (
-                <div className="col-span-full text-center text-gray-500 py-8">
-                  <p>No menu items found</p>
+        <Tabs defaultValue="food" className="w-full">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="food">Food Menu</TabsTrigger>
+            <TabsTrigger value="bar">Bar Menu</TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="food">
+            <Card>
+              <CardHeader>
+                <CardTitle>Food Menu Items</CardTitle>
+                <Tabs value={selectedCategory} onValueChange={setSelectedCategory}>
+                  <TabsList>
+                    <TabsTrigger value="all">All Items</TabsTrigger>
+                    {categories.map((category) => (
+                      <TabsTrigger key={category.id} value={category.id.toString()}>
+                        {category.name}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </Tabs>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {filteredItems.length === 0 ? (
+                    <div className="col-span-full text-center text-gray-500 py-8">
+                      <p>No menu items found</p>
+                    </div>
+                  ) : (
+                    filteredItems.map((item) => (
+                      <Card key={item.id} className="border border-gray-200">
+                        <CardContent className="p-4">
+                          <div className="flex justify-between items-start mb-2">
+                            <h3 className="font-semibold text-gray-900">{item.name}</h3>
+                            <div className="flex items-center space-x-1">
+                              <Button variant="ghost" size="icon" className="h-6 w-6">
+                                <Edit className="h-3 w-3" />
+                              </Button>
+                              <Button variant="ghost" size="icon" className="h-6 w-6 text-red-500 hover:text-red-700">
+                                <Trash2 className="h-3 w-3" />
+                              </Button>
+                            </div>
+                          </div>
+
+                          {item.description && (
+                            <p className="text-sm text-gray-600 mb-2">{item.description}</p>
+                          )}
+
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-lg font-bold text-primary">₹{item.price}</span>
+                            <Badge variant="outline">{getCategoryName(item.categoryId)}</Badge>
+                          </div>
+
+                          <div className="flex items-center justify-between">
+                            <div className="text-xs text-gray-500">
+                              Prep: {item.preparationTime}min
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Switch
+                                checked={item.isAvailable ?? true}
+                                onCheckedChange={(checked) => toggleAvailability(item.id, checked)}
+                                disabled={updateMenuItemMutation.isPending}
+                              />
+                              <span className="text-xs text-gray-500">
+                                {item.isAvailable ? "Available" : "Unavailable"}
+                              </span>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))
+                  )}
                 </div>
-              ) : (
-                filteredItems.map((item) => (
-                  <Card key={item.id} className="border border-gray-200">
-                    <CardContent className="p-4">
-                      <div className="flex justify-between items-start mb-2">
-                        <h3 className="font-semibold text-gray-900">{item.name}</h3>
-                        <div className="flex items-center space-x-1">
-                          <Button variant="ghost" size="icon" className="h-6 w-6">
-                            <Edit className="h-3 w-3" />
-                          </Button>
-                          <Button variant="ghost" size="icon" className="h-6 w-6 text-red-500 hover:text-red-700">
-                            <Trash2 className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
-                      {item.description && (
-                        <p className="text-sm text-gray-600 mb-2">{item.description}</p>
-                      )}
+          <TabsContent value="bar">
+            <Card>
+              <CardHeader>
+                <CardTitle>Bar Menu & Inventory</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {inventory.length === 0 ? (
+                    <div className="col-span-full text-center text-gray-500 py-8">
+                      <p>No bar items found</p>
+                    </div>
+                  ) : (
+                    inventory.map((item) => (
+                      <Card key={item.id} className="border border-gray-200">
+                        <CardContent className="p-4">
+                          <div className="flex justify-between items-start mb-2">
+                            <h3 className="font-semibold text-gray-900">{item.itemName}</h3>
+                            <Badge variant={item.category === 'alcohol' ? 'default' : 'secondary'}>
+                              {item.category}
+                            </Badge>
+                          </div>
 
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-lg font-bold text-primary">₹{item.price}</span>
-                        <Badge variant="outline">{getCategoryName(item.categoryId)}</Badge>
-                      </div>
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-lg font-bold text-primary">₹{item.costPerUnit}</span>
+                            <span className="text-sm text-gray-600">{item.unit}</span>
+                          </div>
 
-                      <div className="flex items-center justify-between">
-                        <div className="text-xs text-gray-500">
-                          Prep: {item.preparationTime}min
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Switch
-                            checked={item.isAvailable ?? true}
-                            onCheckedChange={(checked) => toggleAvailability(item.id, checked)}
-                            disabled={updateMenuItemMutation.isPending}
-                          />
-                          <span className="text-xs text-gray-500">
-                            {item.isAvailable ? "Available" : "Unavailable"}
-                          </span>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))
-              )}
-            </div>
-          </CardContent>
-        </Card>
+                          <div className="flex items-center justify-between">
+                            <div className="text-xs text-gray-500">
+                              Stock: {item.currentStock}
+                            </div>
+                            <div className={cn(
+                              "text-xs px-2 py-1 rounded",
+                              item.currentStock <= item.minimumStock 
+                                ? "bg-red-100 text-red-800" 
+                                : "bg-green-100 text-green-800"
+                            )}>
+                              {item.currentStock <= item.minimumStock ? "Low Stock" : "In Stock"}
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </main>
     </>
   );
