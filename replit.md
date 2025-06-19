@@ -182,6 +182,12 @@ Changelog:
   * Bar Menu now displays only alcohol items and cocktail ingredients, filtered from general inventory
   * Restaurant Management buttons now properly open order modals and table details
   * KOT Kitchen displays rich sample data with customer names, special notes, and item details
+- June 19, 2025. Created comprehensive sample data for Reservations and KOT Kitchen:
+  * Added reservations database table with complete schema integration
+  * Created 10 diverse reservation records with various statuses and special requests
+  * Enhanced KOT Kitchen with 5 additional orders featuring dietary restrictions and special preparation notes
+  * Reservations data includes birthday celebrations, corporate dinners, food allergies, and family gatherings
+  * KOT Kitchen now demonstrates Jain food, diabetic requirements, gluten-free needs, and delivery instructions
 ```
 
 ## User Preferences
