@@ -23,6 +23,7 @@ import {
   CreditCard,
   Smartphone,
   Activity,
+  Trophy,
 } from "lucide-react";
 
 const navigation = [
@@ -34,6 +35,7 @@ const navigation = [
       { name: "KOT Kitchen", href: "/kot", icon: ChefHat },
       { name: "Bar KOT", href: "/bar-kot", icon: Wine },
       { name: "Kitchen Performance", href: "/kitchen-performance", icon: Activity },
+      { name: "Bartender Performance", href: "/bartender-performance", icon: Trophy },
     ]
   },
   {

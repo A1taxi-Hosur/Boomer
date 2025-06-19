@@ -8,6 +8,7 @@ import Dashboard from "@/pages/dashboard";
 import Orders from "@/pages/orders";
 import KOTSimple from "@/pages/kot-simple";
 import BarKOT from "@/pages/bar-kot";
+import BartenderPerformance from "@/pages/bartender-performance";
 import KitchenPerformance from "@/pages/kitchen-performance";
 import Menu from "@/pages/menu";
 import Tables from "@/pages/tables";
@@ -37,6 +38,7 @@ function Router() {
           <Route path="/orders" component={Orders} />
           <Route path="/kot" component={KOTSimple} />
           <Route path="/bar-kot" component={BarKOT} />
+          <Route path="/bartender-performance" component={BartenderPerformance} />
           <Route path="/kitchen-performance" component={KitchenPerformance} />
           <Route path="/menu" component={Menu} />
           <Route path="/tables" component={Tables} />
