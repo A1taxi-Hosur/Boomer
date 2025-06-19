@@ -207,6 +207,13 @@ Changelog:
   * Added inventory usage recording system with usage type categorization (cooking, prep, waste, garnish)
   * Built analytics dashboard for usage trends, station performance, and batch completion rates
   * Kitchen Management positioned in Restaurant section for operational workflow integration
+- June 19, 2025. Added comprehensive sample data across key operational pages:
+  * Bar KOT: Created 5 additional orders with 14 bar-specific items including cocktails, beer, and premium drinks
+  * KOT Kitchen: Added 5 food orders with 14 detailed items featuring dietary requirements and preparation notes
+  * Reservations: Enhanced with 15 additional reservations spanning multiple days with diverse requirements
+  * Shifts Management: Created shifts table with 34 staff scheduling records across kitchen, bar, and service departments
+  * Added API endpoints for shifts and reservations data to support frontend integration
+  * Sample data includes vegan meals, spicy preferences, delivery instructions, family dinners, and special events
 ```
 
 ## User Preferences
