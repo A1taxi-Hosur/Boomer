@@ -391,12 +391,11 @@ export default function RestaurantManagement() {
                         </Button>
                         <Button
                           size="sm"
-                          variant="outline"
-                          onClick={() => handleOpenPayment(table)}
+                          onClick={() => handleAddOrder(table)}
                           className="flex items-center gap-1"
                         >
-                          <CreditCard className="h-3 w-3" />
-                          Pay
+                          <Plus className="h-3 w-3" />
+                          Add Order
                         </Button>
                       </div>
                     </>
