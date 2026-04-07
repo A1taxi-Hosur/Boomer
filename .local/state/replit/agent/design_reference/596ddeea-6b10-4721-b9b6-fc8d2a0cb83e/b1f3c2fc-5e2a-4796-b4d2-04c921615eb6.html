@@ -1,0 +1,743 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boomer's Club - Restaurant POS System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF',
+                        secondary: '#6B7280',
+                        accent: '#10B981',
+                        warning: '#F59E0B',
+                        danger: '#EF4444'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-inter">
+    <!-- @COMPONENT: MainLayout -->
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <!-- @COMPONENT: Sidebar -->
+        <div class="w-64 bg-white shadow-lg border-r border-gray-200 flex flex-col">
+            <div class="p-6 bg-primary text-white">
+                <h1 class="text-xl font-bold">Boomer's Club</h1>
+                <p class="text-blue-100 text-sm">Restaurant POS System</p>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="#dashboard" class="nav-item active flex items-center space-x-3 px-4 py-3 rounded-lg bg-blue-50 text-primary font-medium">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#orders" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50">
+                    <i class="fas fa-receipt"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="#menu" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50">
+                    <i class="fas fa-utensils"></i>
+                    <span>Menu</span>
+                </a>
+                <a href="#tables" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50">
+                    <i class="fas fa-chair"></i>
+                    <span>Tables</span>
+                </a>
+                <a href="#inventory" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="#reports" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#promotions" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Promotions</span>
+                </a>
+                <a href="#settings" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-semibold">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-900" data-bind="user.name">Manager</p>
+                        <p class="text-sm text-gray-500">Online</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <!-- @COMPONENT: Header -->
+            <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <h2 class="text-2xl font-bold text-gray-900">Dashboard</h2>
+                        <div class="text-sm text-gray-500">
+                            <span data-bind="currentDate">December 18, 2024</span> | 
+                            <span data-bind="currentTime">2:30 PM</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <button class="relative p-2 text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-bell text-lg"></i>
+                            <span class="absolute -top-1 -right-1 w-5 h-5 bg-danger text-white text-xs rounded-full flex items-center justify-center">3</span>
+                        </button>
+                        
+                        <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2">
+                            <i class="fas fa-plus"></i>
+                            <span>New Order</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+
+            <!-- Dashboard Content -->
+            <!-- @COMPONENT: DashboardContent -->
+            <main class="flex-1 overflow-auto p-6">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Today's Sales</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.todaySales">₹45,280</p>
+                                <p class="text-sm text-accent">+12% from yesterday</p>
+                            </div>
+                            <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-rupee-sign text-accent text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Active Orders</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.activeOrders">18</p>
+                                <p class="text-sm text-warning">5 pending KOT</p>
+                            </div>
+                            <div class="w-12 h-12 bg-warning/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clipboard-list text-warning text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Tables Occupied</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.occupiedTables">12/20</p>
+                                <p class="text-sm text-gray-500">60% occupancy</p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-chair text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Low Stock Items</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.lowStockItems">7</p>
+                                <p class="text-sm text-danger">Needs restocking</p>
+                            </div>
+                            <div class="w-12 h-12 bg-danger/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-exclamation-triangle text-danger text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Recent Orders -->
+                    <!-- @COMPONENT: RecentOrders -->
+                    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-semibold text-gray-900">Recent Orders</h3>
+                                <button class="text-primary hover:text-blue-700 text-sm font-medium">View All</button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <!-- @MAP: orders.map(order => ( -->
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                        <span class="text-primary font-semibold" data-bind="order.tableNumber">#T8</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900" data-bind="order.customerName">Table 8 - Rajesh Kumar</p>
+                                        <p class="text-sm text-gray-500" data-bind="order.items">2x Butter Chicken, 1x Naan, 2x Lassi</p>
+                                        <p class="text-xs text-gray-400" data-bind="order.time">2:15 PM</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="px-3 py-1 text-xs font-medium bg-warning/10 text-warning rounded-full">Preparing</span>
+                                    <span class="font-semibold text-gray-900" data-bind="order.total">₹1,280</span>
+                                    <button class="text-accent hover:text-green-700">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                        <span class="text-primary font-semibold">#T5</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Table 5 - Priya Sharma</p>
+                                        <p class="text-sm text-gray-500">1x Fish Curry, 2x Rice, 1x Papad</p>
+                                        <p class="text-xs text-gray-400">2:05 PM</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="px-3 py-1 text-xs font-medium bg-accent/10 text-accent rounded-full">Ready</span>
+                                    <span class="font-semibold text-gray-900">₹890</span>
+                                    <button class="text-accent hover:text-green-700">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                        <span class="text-primary font-semibold">#T12</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Table 12 - Amit Patel</p>
+                                        <p class="text-sm text-gray-500">3x Beer, 1x Chicken Tikka, 2x Roti</p>
+                                        <p class="text-xs text-gray-400">1:50 PM</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="px-3 py-1 text-xs font-medium bg-gray-100 text-gray-600 rounded-full">Served</span>
+                                    <span class="font-semibold text-gray-900">₹1,560</span>
+                                    <button class="text-accent hover:text-green-700">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: RecentOrders -->
+
+                    <!-- Quick Actions & Table Status -->
+                    <div class="space-y-6">
+                        <!-- Quick Actions -->
+                        <!-- @COMPONENT: QuickActions -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                            <div class="p-6 border-b border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-900">Quick Actions</h3>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <button class="w-full flex items-center space-x-3 p-3 text-left hover:bg-gray-50 rounded-lg transition-colors">
+                                    <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-plus text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">New Order</p>
+                                        <p class="text-sm text-gray-500">Create a new order</p>
+                                    </div>
+                                </button>
+                                
+                                <button class="w-full flex items-center space-x-3 p-3 text-left hover:bg-gray-50 rounded-lg transition-colors">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-print text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Print KOT</p>
+                                        <p class="text-sm text-gray-500">Kitchen order tickets</p>
+                                    </div>
+                                </button>
+                                
+                                <button class="w-full flex items-center space-x-3 p-3 text-left hover:bg-gray-50 rounded-lg transition-colors">
+                                    <div class="w-10 h-10 bg-warning/10 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-qrcode text-warning"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Generate QR</p>
+                                        <p class="text-sm text-gray-500">For table orders</p>
+                                    </div>
+                                </button>
+                                
+                                <button class="w-full flex items-center space-x-3 p-3 text-left hover:bg-gray-50 rounded-lg transition-colors">
+                                    <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-paper-plane text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Send Promo</p>
+                                        <p class="text-sm text-gray-500">WhatsApp campaigns</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- @END_COMPONENT: QuickActions -->
+
+                        <!-- Table Status -->
+                        <!-- @COMPONENT: TableStatus -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                            <div class="p-6 border-b border-gray-200">
+                                <h3 class="text-lg font-semibold text-gray-900">Table Status</h3>
+                            </div>
+                            <div class="p-6">
+                                <div class="grid grid-cols-4 gap-3">
+                                    <!-- @MAP: tables.map(table => ( -->
+                                    <div class="relative">
+                                        <div class="w-12 h-12 bg-accent/10 border-2 border-accent rounded-lg flex items-center justify-center cursor-pointer hover:bg-accent/20 transition-colors">
+                                            <span class="text-xs font-semibold text-accent" data-bind="table.number">1</span>
+                                        </div>
+                                        <div class="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full"></div>
+                                    </div>
+                                    
+                                    <div class="relative">
+                                        <div class="w-12 h-12 bg-gray-100 border-2 border-gray-300 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors">
+                                            <span class="text-xs font-semibold text-gray-600">2</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="relative">
+                                        <div class="w-12 h-12 bg-warning/10 border-2 border-warning rounded-lg flex items-center justify-center cursor-pointer hover:bg-warning/20 transition-colors">
+                                            <span class="text-xs font-semibold text-warning">3</span>
+                                        </div>
+                                        <div class="absolute -top-1 -right-1 w-4 h-4 bg-warning rounded-full"></div>
+                                    </div>
+                                    
+                                    <div class="relative">
+                                        <div class="w-12 h-12 bg-gray-100 border-2 border-gray-300 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors">
+                                            <span class="text-xs font-semibold text-gray-600">4</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="relative">
+                                        <div class="w-12 h-12 bg-accent/10 border-2 border-accent rounded-lg flex items-center justify-center cursor-pointer hover:bg-accent/20 transition-colors">
+                                            <span class="text-xs font-semibold text-accent">5</span>
+                                        </div>
+                                        <div class="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full"></div>
+                                    </div>
+                                    
+                                    <div class="relative">
+                                        <div class="w-12 h-12 bg-gray-100 border-2 border-gray-300 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors">
+                                            <span class="text-xs font-semibold text-gray-600">6</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="relative">
+                                        <div class="w-12 h-12 bg-gray-100 border-2 border-gray-300 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors">
+                                            <span class="text-xs font-semibold text-gray-600">7</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="relative">
+                                        <div class="w-12 h-12 bg-accent/10 border-2 border-accent rounded-lg flex items-center justify-center cursor-pointer hover:bg-accent/20 transition-colors">
+                                            <span class="text-xs font-semibold text-accent">8</span>
+                                        </div>
+                                        <div class="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full"></div>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                </div>
+                                
+                                <div class="mt-4 space-y-2">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-accent rounded-full"></div>
+                                        <span class="text-sm text-gray-600">Occupied (12)</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-warning rounded-full"></div>
+                                        <span class="text-sm text-gray-600">Reserved (2)</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+                                        <span class="text-sm text-gray-600">Available (6)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_COMPONENT: TableStatus -->
+                    </div>
+                </div>
+
+                <!-- Order Management Modal (Hidden by default) -->
+                <!-- @COMPONENT: OrderModal -->
+                <div id="orderModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+                    <div class="flex items-center justify-center min-h-screen p-4">
+                        <div class="bg-white rounded-xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-hidden">
+                            <div class="flex h-full">
+                                <!-- Menu Items -->
+                                <div class="w-2/3 border-r border-gray-200">
+                                    <div class="p-6 border-b border-gray-200">
+                                        <div class="flex items-center justify-between">
+                                            <h3 class="text-lg font-semibold text-gray-900">Create New Order</h3>
+                                            <button class="text-gray-400 hover:text-gray-600" onclick="closeOrderModal()">
+                                                <i class="fas fa-times text-xl"></i>
+                                            </button>
+                                        </div>
+                                        <div class="mt-4 flex space-x-2">
+                                            <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium">Food</button>
+                                            <button class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm font-medium hover:bg-gray-200">Beverages</button>
+                                            <button class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm font-medium hover:bg-gray-200">Bar</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="p-6 overflow-y-auto" style="height: calc(90vh - 200px);">
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <!-- @MAP: menuItems.map(item => ( -->
+                                            <div class="border border-gray-200 rounded-lg p-4 hover:border-primary cursor-pointer transition-colors" onclick="addToOrder(this)">
+                                                <div class="flex justify-between items-start mb-2">
+                                                    <h4 class="font-medium text-gray-900" data-bind="item.name">Butter Chicken</h4>
+                                                    <span class="text-primary font-semibold" data-bind="item.price">₹380</span>
+                                                </div>
+                                                <p class="text-sm text-gray-500 mb-2" data-bind="item.description">Rich creamy curry with tender chicken</p>
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs text-gray-400" data-bind="item.category">Main Course</span>
+                                                    <div class="flex items-center space-x-2">
+                                                        <span class="w-3 h-3 bg-accent rounded-full" title="Available"></span>
+                                                        <span class="text-xs text-gray-500">In Stock</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="border border-gray-200 rounded-lg p-4 hover:border-primary cursor-pointer transition-colors" onclick="addToOrder(this)">
+                                                <div class="flex justify-between items-start mb-2">
+                                                    <h4 class="font-medium text-gray-900">Biryani</h4>
+                                                    <span class="text-primary font-semibold">₹420</span>
+                                                </div>
+                                                <p class="text-sm text-gray-500 mb-2">Aromatic basmati rice with spices</p>
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs text-gray-400">Main Course</span>
+                                                    <div class="flex items-center space-x-2">
+                                                        <span class="w-3 h-3 bg-accent rounded-full"></span>
+                                                        <span class="text-xs text-gray-500">In Stock</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="border border-gray-200 rounded-lg p-4 hover:border-primary cursor-pointer transition-colors" onclick="addToOrder(this)">
+                                                <div class="flex justify-between items-start mb-2">
+                                                    <h4 class="font-medium text-gray-900">Naan</h4>
+                                                    <span class="text-primary font-semibold">₹60</span>
+                                                </div>
+                                                <p class="text-sm text-gray-500 mb-2">Soft Indian bread</p>
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs text-gray-400">Bread</span>
+                                                    <div class="flex items-center space-x-2">
+                                                        <span class="w-3 h-3 bg-accent rounded-full"></span>
+                                                        <span class="text-xs text-gray-500">In Stock</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="border border-gray-200 rounded-lg p-4 hover:border-primary cursor-pointer transition-colors" onclick="addToOrder(this)">
+                                                <div class="flex justify-between items-start mb-2">
+                                                    <h4 class="font-medium text-gray-900">Lassi</h4>
+                                                    <span class="text-primary font-semibold">₹80</span>
+                                                </div>
+                                                <p class="text-sm text-gray-500 mb-2">Traditional yogurt drink</p>
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs text-gray-400">Beverage</span>
+                                                    <div class="flex items-center space-x-2">
+                                                        <span class="w-3 h-3 bg-accent rounded-full"></span>
+                                                        <span class="text-xs text-gray-500">In Stock</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- @END_MAP )) -->
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Order Summary -->
+                                <div class="w-1/3 bg-gray-50">
+                                    <div class="p-6 border-b border-gray-200">
+                                        <h4 class="font-semibold text-gray-900">Order Summary</h4>
+                                        <div class="mt-2 flex items-center space-x-2">
+                                            <span class="text-sm text-gray-600">Table:</span>
+                                            <select class="text-sm border border-gray-300 rounded px-2 py-1">
+                                                <option>Select Table</option>
+                                                <option>Table 1</option>
+                                                <option>Table 2</option>
+                                                <option>Table 3</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="p-6 flex-1 overflow-y-auto" style="height: calc(90vh - 300px);">
+                                        <div id="orderItems" class="space-y-3">
+                                            <!-- Order items will be added here dynamically -->
+                                            <div class="text-center text-gray-500 text-sm py-8">
+                                                <i class="fas fa-shopping-cart text-4xl mb-2"></i>
+                                                <p>No items added yet</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="p-6 border-t border-gray-200 space-y-4">
+                                        <div class="flex justify-between items-center">
+                                            <span class="font-medium text-gray-900">Subtotal:</span>
+                                            <span id="subtotal" class="font-semibold">₹0</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-sm text-gray-600">Tax (5%):</span>
+                                            <span id="tax" class="text-sm">₹0</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-lg font-bold">
+                                            <span>Total:</span>
+                                            <span id="total">₹0</span>
+                                        </div>
+                                        
+                                        <div class="space-y-2">
+                                            <button class="w-full bg-accent text-white py-3 rounded-lg font-medium hover:bg-green-700 transition-colors">
+                                                <i class="fas fa-print mr-2"></i>
+                                                Print KOT
+                                            </button>
+                                            <button class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                                Place Order
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: OrderModal -->
+
+                <!-- KOT Print Template (Hidden) -->
+                <!-- @COMPONENT: KOTPrintTemplate -->
+                <div id="kotTemplate" class="hidden">
+                    <div class="max-w-md mx-auto bg-white p-6 text-sm font-mono">
+                        <div class="text-center border-b-2 border-dashed border-gray-400 pb-4 mb-4">
+                            <h2 class="text-lg font-bold">BOOMER'S CLUB</h2>
+                            <p class="text-xs">Hosur, Tamil Nadu</p>
+                            <p class="text-xs">Kitchen Order Ticket</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between">
+                                <span>Order #:</span>
+                                <span data-bind="kot.orderNumber">#12345</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Table:</span>
+                                <span data-bind="kot.tableNumber">T-8</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Time:</span>
+                                <span data-bind="kot.time">2:30 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Waiter:</span>
+                                <span data-bind="kot.waiter">Ravi</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-b border-dashed border-gray-400 py-2 mb-4">
+                            <div class="flex justify-between font-bold">
+                                <span>ITEM</span>
+                                <span>QTY</span>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-1 mb-4">
+                            <!-- @MAP: kotItems.map(item => ( -->
+                            <div class="flex justify-between">
+                                <span data-bind="item.name">Butter Chicken</span>
+                                <span data-bind="item.quantity">2</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Biryani</span>
+                                <span>1</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Naan</span>
+                                <span>3</span>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                        
+                        <div class="border-t-2 border-dashed border-gray-400 pt-2 text-center">
+                            <p class="text-xs">*** END OF KOT ***</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: KOTPrintTemplate -->
+            </main>
+            <!-- @END_COMPONENT: DashboardContent -->
+        </div>
+    </div>
+    <!-- @END_COMPONENT: MainLayout -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        
+        (function() {
+            // Navigation handling
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    navItems.forEach(nav => nav.classList.remove('active', 'bg-blue-50', 'text-primary'));
+                    navItems.forEach(nav => nav.classList.add('text-gray-600'));
+                    this.classList.add('active', 'bg-blue-50', 'text-primary');
+                    this.classList.remove('text-gray-600');
+                });
+            });
+
+            // Order management
+            let currentOrder = [];
+            let orderTotal = 0;
+
+            // Modal management
+            window.openOrderModal = function() {
+                document.getElementById('orderModal').classList.remove('hidden');
+            };
+
+            window.closeOrderModal = function() {
+                document.getElementById('orderModal').classList.add('hidden');
+            };
+
+            // Add to order functionality
+            window.addToOrder = function(element) {
+                const name = element.querySelector('[data-bind="item.name"]')?.textContent || 
+                           element.querySelector('h4').textContent;
+                const priceText = element.querySelector('[data-bind="item.price"]')?.textContent || 
+                                element.querySelector('.text-primary').textContent;
+                const price = parseInt(priceText.replace('₹', '').replace(',', ''));
+
+                // Check if item already exists in order
+                const existingItem = currentOrder.find(item => item.name === name);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    currentOrder.push({ name, price, quantity: 1 });
+                }
+
+                updateOrderDisplay();
+            };
+
+            // Update order display
+            function updateOrderDisplay() {
+                const orderItemsContainer = document.getElementById('orderItems');
+                
+                if (currentOrder.length === 0) {
+                    orderItemsContainer.innerHTML = `
+                        <div class="text-center text-gray-500 text-sm py-8">
+                            <i class="fas fa-shopping-cart text-4xl mb-2"></i>
+                            <p>No items added yet</p>
+                        </div>
+                    `;
+                    updateTotals();
+                    return;
+                }
+
+                orderItemsContainer.innerHTML = currentOrder.map(item => `
+                    <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-900">${item.name}</p>
+                            <p class="text-sm text-gray-500">₹${item.price} each</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateQuantity('${item.name}', -1)" class="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-gray-300">
+                                <i class="fas fa-minus text-xs"></i>
+                            </button>
+                            <span class="w-8 text-center font-medium">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.name}', 1)" class="w-6 h-6 bg-primary rounded-full flex items-center justify-center text-white hover:bg-blue-700">
+                                <i class="fas fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                updateTotals();
+            }
+
+            // Update quantity
+            window.updateQuantity = function(itemName, change) {
+                const item = currentOrder.find(item => item.name === itemName);
+                if (item) {
+                    item.quantity += change;
+                    if (item.quantity <= 0) {
+                        currentOrder = currentOrder.filter(orderItem => orderItem.name !== itemName);
+                    }
+                    updateOrderDisplay();
+                }
+            };
+
+            // Update totals
+            function updateTotals() {
+                const subtotal = currentOrder.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const tax = Math.round(subtotal * 0.05);
+                const total = subtotal + tax;
+
+                document.getElementById('subtotal').textContent = `₹${subtotal.toLocaleString()}`;
+                document.getElementById('tax').textContent = `₹${tax.toLocaleString()}`;
+                document.getElementById('total').textContent = `₹${total.toLocaleString()}`;
+            }
+
+            // New Order button click
+            document.querySelector('button:has(i.fa-plus)').addEventListener('click', openOrderModal);
+
+            // Real-time clock update
+            function updateClock() {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('en-IN', { 
+                    hour: '2-digit', 
+                    minute: '2-digit',
+                    hour12: true 
+                });
+                const dateStr = now.toLocaleDateString('en-IN', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                const timeElement = document.querySelector('[data-bind="currentTime"]');
+                const dateElement = document.querySelector('[data-bind="currentDate"]');
+                
+                if (timeElement) timeElement.textContent = timeStr;
+                if (dateElement) dateElement.textContent = dateStr;
+            }
+
+            // Update clock every second
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // Print KOT functionality
+            window.printKOT = function() {
+                // TODO: Implement actual printing functionality
+                alert('KOT would be printed to kitchen printer');
+            };
+        })();
+    </script>
+</body>
+</html>
